@@ -1,187 +1,207 @@
-# MONEY MATE – PHÂN TÍCH CÁC BÊN LIÊN QUAN (STAKEHOLDER ANALYSIS)
+# MoneyMate -- Stakeholder Analysis
 
-**Tên dự án:** MoneyMate – Ứng dụng quản lý tài chính cá nhân  
-**Loại tài liệu:** Stakeholder Analysis  
-**Phiên bản:** 1.0  
-**Trạng thái:** Draft  
-**Người thực hiện:** Business Analyst – Portfolio Project
+**Version:** 2.0\
+**Status:** Draft -- BA Portfolio Project\
+**Approach:** Retrospective stakeholder mapping\
+**Baseline date:** 01/12/2026
 
----
+> This is a simulated stakeholder analysis for an individual portfolio
+> project. No external stakeholder interviews, surveys, workshops, or
+> formal approvals are claimed. Roles other than the project author are
+> perspectives used for analysis, not confirmed separate team members.
 
-## 1. Mục đích tài liệu (Document Purpose)
+## 1. Purpose
 
-Tài liệu Stakeholder Analysis được xây dựng nhằm xác định và phân tích các bên liên quan đến dự án MoneyMate.
+Identify stakeholder perspectives relevant to MoneyMate, understand
+their likely interests, and document a reasonable communication and
+validation approach for future development.
 
-Thông qua tài liệu này, Business Analyst có thể hiểu được vai trò, trách nhiệm, nhu cầu, mức độ ảnh hưởng và mức độ quan tâm của từng bên liên quan.
+## 2. Stakeholder Register
 
-Kết quả phân tích là cơ sở để xác định phương pháp trao đổi thông tin, quản lý kỳ vọng và hỗ trợ quá trình phát triển sản phẩm.
+  ----------------------------------------------------------------------------------
+  ID          Stakeholder / Reality in     Main interest     Influence   Interest
+              perspective   this portfolio                               
+  ----------- ------------- -------------- ----------------- ----------- -----------
+  SH-01       Project       Actual project Project scope,    High        High
+              Author /      author         learning                      
+              Product Owner                outcomes,                     
+              perspective                  portfolio quality             
 
-## 2. Tổng quan các bên liên quan (Stakeholder Overview)
+  SH-02       Business      Performed by   Clear             High        High
+              Analyst       project author requirements,                 
+              perspective                  rules,                        
+                                           traceability and              
+                                           documentation                 
 
-Các bên liên quan của MoneyMate được xác định dựa trên mô hình dự án phát triển ứng dụng quản lý tài chính cá nhân.
+  SH-03       Developer     Performed by   Feasible          High        High
+              perspective   project author implementation,               
+                                           maintainable                  
+                                           code, integration             
 
-| Mã | Stakeholder | Vai trò | Phân loại |
-|---|---|---|---|
-| ST-01 | Project Owner | Định hướng và đưa ra quyết định về sản phẩm. | Nội bộ dự án |
-| ST-02 | Business Analyst | Thu thập, phân tích và tài liệu hóa yêu cầu nghiệp vụ. | Nội bộ dự án |
-| ST-03 | Developer | Phát triển và triển khai các chức năng của ứng dụng. | Nội bộ dự án |
-| ST-04 | Tester | Kiểm thử chức năng và đánh giá chất lượng sản phẩm. | Nội bộ dự án |
-| ST-05 | End User | Sử dụng ứng dụng để quản lý tài chính cá nhân. | Bên sử dụng sản phẩm |
+  SH-04       Tester        Intended       Testability,      Medium      High
+              perspective   portfolio      defect                        
+                            role; testing  identification,               
+                            artifacts not  expected behavior             
+                            yet evidenced                                
+                            by this source                               
+                            audit                                        
 
-**Lưu ý:** MoneyMate là dự án portfolio cá nhân. Các vai trò Project Owner, Business Analyst, Developer và Tester được sử dụng để mô phỏng cơ cấu trách nhiệm trong một dự án phần mềm thực tế, không khẳng định đã có một đội ngũ riêng biệt tham gia.
+  SH-05       Target End    Hypothetical   Simple entry,     Medium      High
+              User          user; no       accurate totals,              
+                            validated      privacy,                      
+                            participant    understandable                
+                                           budget status                 
 
-## 3. Phân tích chi tiết Stakeholder (Stakeholder Analysis)
+  SH-06       Firebase /    External       Correct           Medium      Medium
+              platform      technical      configuration,                
+              services      dependency     service                       
+                                           availability,                 
+                                           access control                
+  ----------------------------------------------------------------------------------
 
-### 3.1. Project Owner
+## 3. Stakeholder Needs and Expectations
 
-**Mã:** ST-01
+### SH-01 -- Project Author / Product Owner Perspective
 
-**Vai trò:**
-- Xác định định hướng phát triển sản phẩm.
-- Xác định mục tiêu và phạm vi dự án.
-- Đưa ra quyết định về thứ tự ưu tiên chức năng.
-- Đánh giá kết quả phát triển sản phẩm.
+-   Maintain a clear and achievable portfolio scope.
+-   Demonstrate end-to-end product thinking.
+-   Keep project documentation aligned with the app.
+-   Identify risks and prioritize future improvements.
 
-**Mối quan tâm:**
-- Sản phẩm giải quyết đúng vấn đề của người dùng.
-- Các chức năng phù hợp với mục tiêu dự án.
-- Phạm vi phát triển được kiểm soát.
-- Sản phẩm có thể tiếp tục mở rộng trong tương lai.
+### SH-02 -- Business Analyst Perspective
 
-**Mức độ ảnh hưởng:** Cao
+-   Describe current behavior accurately.
+-   Separate implemented behavior from assumptions and proposed
+    requirements.
+-   Define business rules and acceptance criteria.
+-   Maintain requirement traceability.
 
-**Mức độ quan tâm:** Cao
+### SH-03 -- Developer Perspective
 
-### 3.2. Business Analyst
+-   Receive unambiguous functional requirements.
+-   Understand data fields, validation and navigation.
+-   Avoid undocumented behavior and inconsistent calculations.
+-   Keep Firebase dependencies and data access understandable.
 
-**Mã:** ST-02
+### SH-04 -- Tester Perspective
 
-**Vai trò:**
-- Phân tích vấn đề nghiệp vụ.
-- Xác định nhu cầu của người dùng.
-- Thu thập và phân tích yêu cầu.
-- Xây dựng tài liệu BRD, FRD và User Stories.
-- Mô hình hóa quy trình nghiệp vụ.
-- Làm rõ yêu cầu với các bên liên quan.
-- Theo dõi sự liên kết giữa yêu cầu và chức năng.
+-   Have testable preconditions, steps and expected results.
+-   Cover positive, negative, boundary, empty and error cases.
+-   Verify calculations, user data separation and CRUD operations.
+-   Record defects and retest fixes.
 
-**Mối quan tâm:**
-- Yêu cầu được mô tả rõ ràng và đầy đủ.
-- Các yêu cầu không mâu thuẫn với nhau.
-- Phạm vi nghiệp vụ được xác định chính xác.
-- Yêu cầu có thể được kiểm thử và nghiệm thu.
+### SH-05 -- Target End User (Hypothesis)
 
-**Mức độ ảnh hưởng:** Cao
+-   Enter transactions with minimal effort.
+-   Understand income, expenses, wallet balances and budgets.
+-   Find previous transactions.
+-   Receive useful budget warnings without confusing or duplicate
+    alerts.
+-   Trust that financial data is private.
 
-**Mức độ quan tâm:** Cao
+### SH-06 -- Firebase / Platform Dependency
 
-### 3.3. Developer
+-   Correct client configuration.
+-   Valid authentication and database requests.
+-   Appropriate deployed security rules.
+-   Connectivity and service availability.
 
-**Mã:** ST-03
+## 4. Power--Interest Assessment
 
-**Vai trò:**
-- Phân tích tính khả thi về mặt kỹ thuật.
-- Thiết kế và phát triển chức năng.
-- Tích hợp Firebase Authentication và Cloud Firestore.
-- Xử lý dữ liệu và logic nghiệp vụ.
-- Sửa lỗi phát sinh trong quá trình phát triển.
+  -----------------------------------------------------------------------
+  Group                   Stakeholders            Engagement approach
+  ----------------------- ----------------------- -----------------------
+  Manage closely          Project Author / PO,    Review scope, code,
+                          BA, Developer           requirements and risks
+                          perspectives            continuously
 
-**Mối quan tâm:**
-- Yêu cầu có tính rõ ràng và khả thi.
-- Luồng xử lý được mô tả đầy đủ.
-- Dữ liệu đầu vào và đầu ra được xác định.
-- Hạn chế thay đổi yêu cầu không cần thiết trong quá trình phát triển.
+  Keep satisfied          Platform / Firebase     Maintain configuration,
+                          dependency              monitor integration
+                                                  errors and verify
+                                                  access rules
 
-**Mức độ ảnh hưởng:** Cao
+  Keep informed           Tester perspective,     Provide clear
+                          target end user         requirements, test
+                                                  evidence and feedback
+                                                  channels
 
-**Mức độ quan tâm:** Cao
+  Monitor                 No confirmed            Reassess if real users
+                          low-interest external   or collaborators join
+                          stakeholder             
+  -----------------------------------------------------------------------
 
-### 3.4. Tester
+This matrix is an initial portfolio assessment and should be updated
+when real stakeholders are identified.
 
-**Mã:** ST-04
+## 5. Communication and Validation Plan (Proposed)
 
-**Vai trò:**
-- Phân tích yêu cầu để xây dựng Test Scenarios.
-- Thiết kế Test Cases.
-- Thực hiện kiểm thử chức năng.
-- Ghi nhận và báo cáo lỗi.
-- Kiểm thử hồi quy sau khi sửa lỗi.
-- Đánh giá mức độ đáp ứng yêu cầu của hệ thống.
+  ------------------------------------------------------------------------------------
+  Activity       Participants   Purpose        Timing                  Evidence to
+                                                                       retain
+  -------------- -------------- -------------- ----------------------- ---------------
+  Scope review   Author / PO    Confirm        At milestone            Scope decision
+                 perspective    feature                                log
+                                boundaries                             
 
-**Mối quan tâm:**
-- Yêu cầu có thể kiểm thử được.
-- Acceptance Criteria rõ ràng.
-- Các trường hợp ngoại lệ được xác định.
-- Kết quả thực tế đáp ứng kết quả mong đợi.
+  Requirement    BA + Developer Check clarity  Before                  Requirement
+  review         perspectives   and            implementation/change   review notes
+                                feasibility                            
 
-**Mức độ ảnh hưởng:** Trung bình
+  Test case      Tester +       Ensure         Before test execution   Test cases and
+  review         Developer      requirements                           review comments
+                 perspectives   are testable                           
 
-**Mức độ quan tâm:** Cao
+  Usability      Target users,  Validate ease  After a usable build    Consent-based
+  feedback       if recruited   of entry and                           feedback
+                                navigation                             summary
 
-### 3.5. End User
+  Security       Developer /    Verify         Before real personal    Rules review
+  review         Firebase owner deployed       data use                evidence
+                                Firestore                              
+                                rules                                  
 
-**Mã:** ST-05
+  Release        PO + Tester    Review defects Before portfolio        Release
+  readiness      perspectives   and acceptance release                 checklist
+                                status                                 
+  ------------------------------------------------------------------------------------
 
-**Vai trò:**
-- Đăng ký và sử dụng ứng dụng.
-- Ghi nhận các khoản thu nhập và chi tiêu.
-- Quản lý ví tiền và ngân sách.
-- Theo dõi số liệu thống kê tài chính.
-- Cung cấp phản hồi về trải nghiệm sử dụng.
+No activity in this table should be marked completed unless evidence is
+actually collected.
 
-**Mối quan tâm:**
-- Giao diện dễ sử dụng.
-- Thao tác ghi nhận giao dịch nhanh chóng.
-- Dữ liệu tài chính được lưu trữ chính xác.
-- Thông tin cá nhân và dữ liệu tài chính được bảo vệ.
-- Số liệu thống kê dễ hiểu và hữu ích.
+## 6. Stakeholder Risks
 
-**Mức độ ảnh hưởng:** Trung bình
+  -----------------------------------------------------------------------
+  ID                      Risk                    Mitigation
+  ----------------------- ----------------------- -----------------------
+  SR-01                   Target user needs are   Conduct short user
+                          assumed rather than     interviews or usability
+                          validated               sessions in a future
+                                                  iteration
 
-**Mức độ quan tâm:** Cao
+  SR-02                   Solo project may lack   Ask a peer/mentor to
+                          independent review      review requirements and
+                                                  test cases
 
----
+  SR-03                   BA, developer and       Use explicit acceptance
+                          tester perspectives may criteria and
+                          share the same bias     evidence-based test
+                                                  results
 
-## 4. Ma trận quyền lực và mức độ quan tâm (Power – Interest Matrix)
+  SR-04                   Financial data is       Verify Firebase Console
+                          sensitive and security  rules and test
+                          rules are unverified    cross-user access
+                                                  denial before using
+                                                  real data
 
-Ma trận Power – Interest được sử dụng để phân loại stakeholder dựa trên hai yếu tố:
+  SR-05                   Documentation may       Use the labels
+                          overstate implemented   Implemented, Inferred,
+                          behavior                Proposed and Unverified
+                                                  throughout
+  -----------------------------------------------------------------------
 
-- **Power:** Mức độ quyền lực hoặc khả năng ảnh hưởng đến quyết định dự án.
-- **Interest:** Mức độ quan tâm đến kết quả và tiến độ dự án.
+## 7. Conclusion
 
-| Nhóm | Stakeholder | Chiến lược quản lý |
-|---|---|---|
-| Power cao – Interest cao | Project Owner, Business Analyst | Quản lý chặt chẽ, thường xuyên trao đổi. |
-| Power cao – Interest thấp | Không xác định trong mô hình hiện tại | Duy trì sự hài lòng khi phát sinh. |
-| Power thấp – Interest cao | Developer, Tester, End User | Cung cấp thông tin đầy đủ và thường xuyên tiếp nhận phản hồi. |
-| Power thấp – Interest thấp | Không xác định trong mô hình hiện tại | Theo dõi khi cần thiết. |
-
-**Lưu ý:** Việc phân loại trên là đánh giá sơ bộ phục vụ portfolio. Mức độ ảnh hưởng thực tế có thể thay đổi tùy theo cơ cấu tổ chức và bối cảnh dự án.
-
-## 5. Kế hoạch giao tiếp với Stakeholder (Stakeholder Communication Plan)
-
-| Stakeholder | Nội dung trao đổi | Phương thức | Tần suất đề xuất |
-|---|---|---|---|
-| Project Owner | Mục tiêu, phạm vi, ưu tiên và tiến độ dự án. | Họp, báo cáo tiến độ. | Khi có mốc quan trọng. |
-| Business Analyst | Yêu cầu nghiệp vụ, tài liệu và thay đổi yêu cầu. | Tài liệu, trao đổi trực tiếp. | Xuyên suốt dự án. |
-| Developer | Yêu cầu chức năng, luồng xử lý và vấn đề kỹ thuật. | Họp, tài liệu, trao đổi nhóm. | Trong quá trình phát triển. |
-| Tester | Yêu cầu, Acceptance Criteria và lỗi hệ thống. | Test Case, Bug Report. | Trong quá trình kiểm thử. |
-| End User | Nhu cầu, phản hồi và trải nghiệm sử dụng. | Phỏng vấn, khảo sát, phản hồi. | Khi thu thập và đánh giá nhu cầu. |
-
-## 6. Nhu cầu và kỳ vọng của Stakeholder (Stakeholder Needs & Expectations)
-
-| Stakeholder | Nhu cầu chính | Kỳ vọng |
-|---|---|---|
-| Project Owner | Sản phẩm đáp ứng mục tiêu dự án. | Sản phẩm hoàn thành đúng phạm vi. |
-| Business Analyst | Thông tin nghiệp vụ rõ ràng. | Yêu cầu đầy đủ, nhất quán và có thể truy vết. |
-| Developer | Yêu cầu có thể triển khai. | Hạn chế yêu cầu mơ hồ và thay đổi đột ngột. |
-| Tester | Tiêu chí kiểm thử rõ ràng. | Có thể xác định chính xác kết quả Pass/Fail. |
-| End User | Ứng dụng dễ sử dụng và hữu ích. | Quản lý tài chính thuận tiện, dữ liệu chính xác. |
-
-## 7. Kết luận (Conclusion)
-
-Việc xác định và phân tích stakeholder giúp dự án MoneyMate làm rõ vai trò, trách nhiệm và kỳ vọng của các bên liên quan.
-
-Thông qua Stakeholder Analysis, Business Analyst có cơ sở để lựa chọn phương pháp giao tiếp phù hợp, quản lý kỳ vọng và đảm bảo các yêu cầu nghiệp vụ được xem xét từ nhiều góc độ.
-
-Đây là cơ sở quan trọng cho các bước tiếp theo như xây dựng Business Requirements Document (BRD), Functional Requirements Document (FRD) và User Stories.
+MoneyMate is currently an individual portfolio project. The project
+author performs multiple simulated roles. The target end user remains a
+hypothesis until actual feedback is gathered. This analysis provides a
+practical stakeholder plan without claiming external validation.

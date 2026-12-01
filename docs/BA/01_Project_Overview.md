@@ -1,186 +1,290 @@
-# MONEY MATE – TỔNG QUAN DỰ ÁN (PROJECT OVERVIEW)
+# MoneyMate -- Project Overview
 
-**Tên dự án:** MoneyMate – Ứng dụng quản lý tài chính cá nhân  
-**Loại tài liệu:** Tài liệu phân tích nghiệp vụ (Business Analysis)  
-**Phiên bản:** 1.0  
-**Trạng thái:** Bản nháp (Draft)  
-**Người thực hiện:** Business Analyst – Portfolio Project
+**Project:** MoneyMate -- Personal Finance Management Mobile
+Application\
+**Document:** Project Overview\
+**Version:** 2.0\
+**Status:** Draft -- BA Portfolio Project\
+**Documentation approach:** Retrospective / reverse-engineered analysis\
+**Baseline date:** 01/12/2026\
+**Prepared by:** Individual portfolio project author
 
----
+> **Documentation note:** This overview is reconstructed from the
+> implemented application and source-code inspection. It is not evidence
+> of formal stakeholder interviews, approved business requirements, or
+> user validation. Statements about user problems and target users are
+> hypotheses unless explicitly marked as implemented behavior.
 
-## 1. Giới thiệu dự án (Project Introduction)
+## 1. Project Introduction
 
-MoneyMate là ứng dụng di động quản lý tài chính cá nhân, được xây dựng nhằm hỗ trợ người dùng theo dõi và quản lý các hoạt động tài chính hằng ngày trên một nền tảng tập trung.
+MoneyMate is a Flutter mobile application intended to help an individual
+record and review personal income and expenses. The current
+implementation includes account authentication, transaction management,
+wallets, categories, budgets, monthly statistics, in-app notifications,
+and profile settings.
 
-Ứng dụng cung cấp các chức năng giúp người dùng ghi nhận thu nhập, chi tiêu, quản lý ví tiền, thiết lập ngân sách và theo dõi tình hình tài chính thông qua các số liệu thống kê.
+The application uses Firebase Authentication for account authentication
+and Cloud Firestore for user-scoped data storage. The user enters
+financial transactions manually; the application does not connect
+directly to bank accounts.
 
-Ngoài ra, MoneyMate hỗ trợ quản lý tài khoản cá nhân, danh mục giao dịch và thông báo nhằm mang lại trải nghiệm quản lý tài chính thuận tiện hơn.
+## 2. Business Context and Problem Hypothesis
 
-Dự án hướng đến việc giúp người dùng hình thành thói quen quản lý chi tiêu, kiểm soát ngân sách và hiểu rõ hơn về tình hình tài chính cá nhân.
+The project is based on the hypothesis that individuals may find it
+useful to keep income and expense records in one place and review them
+by category, wallet, or month.
 
-## 2. Bối cảnh nghiệp vụ (Business Background)
+Potential problems the product aims to address (not validated through
+user research): - Financial records may be spread across notes,
+spreadsheets, or separate tools. - Users may want a quick view of
+recorded income and expenses. - Users may need to organize transactions
+by category and wallet. - Users may want to compare spending with a
+monthly category budget. - Users may want to find or review previous
+transactions.
 
-Trong cuộc sống hằng ngày, nhiều người gặp khó khăn khi quản lý các khoản thu nhập và chi tiêu cá nhân.
+## 3. Product Objectives
 
-Một số người sử dụng sổ ghi chép, bảng tính Excel hoặc nhiều ứng dụng khác nhau để theo dõi tài chính. Tuy nhiên, những phương pháp này có thể gây khó khăn trong việc tổng hợp dữ liệu, phân loại giao dịch và đánh giá tình hình chi tiêu.
+  -----------------------------------------------------------------------
+  ID                      Objective               Evidence / status
+  ----------------------- ----------------------- -----------------------
+  PO-01                   Provide a single mobile Implemented transaction
+                          place to record income  module
+                          and expenses            
 
-Một số vấn đề thường gặp bao gồm:
+  PO-02                   Allow users to organize Implemented category
+                          transactions by         and wallet modules
+                          category and wallet     
 
-- Khó theo dõi tổng thu nhập và chi tiêu trong một khoảng thời gian.
-- Không có hệ thống phân loại các khoản chi tiêu rõ ràng.
-- Khó kiểm soát mức chi tiêu so với ngân sách đã đặt ra.
-- Mất thời gian khi cần xem lại lịch sử giao dịch.
-- Thiếu cái nhìn tổng quan về tình hình tài chính cá nhân.
+  PO-03                   Show recorded financial Implemented dashboard
+                          totals and recent       
+                          transactions            
 
-Từ những vấn đề trên, MoneyMate được xây dựng nhằm cung cấp một giải pháp tập trung, hỗ trợ người dùng quản lý các hoạt động tài chính cá nhân một cách thuận tiện và có hệ thống.
+  PO-04                   Let users set monthly   Implemented budget
+                          category spending       module
+                          limits                  
 
-## 3. Vấn đề nghiệp vụ (Problem Statement)
+  PO-05                   Provide monthly         Implemented statistics
+                          summaries and category  module
+                          spending breakdown      
 
-Người dùng cần một giải pháp giúp quản lý các khoản thu nhập và chi tiêu cá nhân một cách dễ dàng, có tổ chức và thuận tiện trong việc theo dõi.
+  PO-06                   Provide account access  Implemented Firebase
+                          and basic profile       Auth flows
+                          actions                 
+  -----------------------------------------------------------------------
 
-Các vấn đề chính cần giải quyết:
+These are portfolio product objectives, not business targets approved by
+an external organization. No quantitative success metrics have been
+measured.
 
-| Mã vấn đề | Mô tả vấn đề |
-|---|---|
-| PB-01 | Người dùng gặp khó khăn khi ghi chép và quản lý các giao dịch tài chính. |
-| PB-02 | Người dùng chưa có cái nhìn tổng quan về thu nhập và chi tiêu. |
-| PB-03 | Việc phân loại các khoản thu và chi chưa được tổ chức rõ ràng. |
-| PB-04 | Người dùng khó theo dõi và kiểm soát ngân sách cá nhân. |
-| PB-05 | Việc tra cứu và đánh giá lịch sử giao dịch còn mất thời gian. |
+## 4. Target Users
 
-**Tóm tắt vấn đề:**
+The intended user group is individuals who want to manually track
+personal finances. Potential examples include students and working
+adults.
 
-Người dùng cần một ứng dụng quản lý tài chính cá nhân tập trung, cho phép ghi nhận giao dịch, phân loại thu chi, quản lý ngân sách và theo dõi tình hình tài chính thông qua các số liệu thống kê.
+The personas below are **hypotheses**, not validated personas: - A
+student tracking living and education expenses. - An employee tracking
+salary and monthly spending. - An individual managing cash, bank, or
+e-wallet balances.
 
-## 4. Mục tiêu nghiệp vụ (Business Objectives)
+## 5. Scope
 
-MoneyMate hướng đến các mục tiêu nghiệp vụ sau:
+### 5.1 In Scope -- Current Implementation
 
-| Mã mục tiêu | Mục tiêu |
-|---|---|
-| BO-01 | Cung cấp một nền tảng tập trung để quản lý tài chính cá nhân. |
-| BO-02 | Hỗ trợ người dùng ghi nhận và quản lý các khoản thu nhập, chi tiêu. |
-| BO-03 | Giúp người dùng phân loại và theo dõi các giao dịch tài chính. |
-| BO-04 | Hỗ trợ quản lý nhiều ví tiền và theo dõi số dư. |
-| BO-05 | Hỗ trợ người dùng thiết lập và theo dõi ngân sách. |
-| BO-06 | Cung cấp số liệu thống kê giúp người dùng đánh giá tình hình tài chính. |
-| BO-07 | Cung cấp trải nghiệm quản lý tài chính thuận tiện thông qua ứng dụng di động. |
+  -----------------------------------------------------------------------
+  Module                              Current capabilities
+  ----------------------------------- -----------------------------------
+  Authentication                      Register, login, logout,
+                                      password-reset email, auth-state
+                                      routing
 
-## 5. Phạm vi dự án (Project Scope)
+  Dashboard                           Income, expense and net balance
+                                      summary; latest three transactions;
+                                      quick actions
 
-### 5.1. Trong phạm vi dự án (In Scope)
+  Transactions                        Create, list, edit, delete, search
+                                      and filter transactions;
+                                      transaction totals
 
-Dự án MoneyMate bao gồm các nhóm chức năng sau:
+  Wallets                             Create, view, edit, delete
+                                      (deletion blocked in UI when linked
+                                      transactions exist); wallet balance
+                                      calculation
 
-| Nhóm chức năng | Mô tả |
-|---|---|
-| Quản lý tài khoản | Đăng ký, đăng nhập, đăng xuất và khôi phục mật khẩu. |
-| Quản lý giao dịch | Thêm, chỉnh sửa, xóa và xem các giao dịch thu nhập, chi tiêu. |
-| Quản lý ví | Tạo, chỉnh sửa, xóa và theo dõi các ví tiền. |
-| Quản lý danh mục | Quản lý các danh mục phục vụ phân loại giao dịch. |
-| Quản lý ngân sách | Thiết lập và theo dõi ngân sách chi tiêu. |
-| Thống kê tài chính | Tổng hợp và hiển thị dữ liệu thu nhập, chi tiêu. |
-| Thông báo | Hiển thị các thông báo trong ứng dụng. |
-| Quản lý hồ sơ | Xem và quản lý thông tin tài khoản cá nhân. |
+  Categories                          View by income/expense type;
+                                      create, edit and delete categories
 
-### 5.2. Ngoài phạm vi dự án (Out of Scope)
+  Budgets                             Monthly category budget
+                                      create/edit/delete;
+                                      spent/remaining/progress; threshold
+                                      notifications
 
-Các chức năng sau không thuộc phạm vi phiên bản hiện tại:
+  Statistics                          Select month; income, expense, net
+                                      total; expense by category;
+                                      income/expense bars
 
-- Kết nối trực tiếp với tài khoản ngân hàng để tự động đồng bộ giao dịch.
-- Thực hiện chuyển tiền hoặc thanh toán trực tuyến.
-- Quản lý đầu tư chứng khoán hoặc tài sản tài chính chuyên sâu.
-- Quản lý tài chính doanh nghiệp.
-- Chia sẻ và quản lý tài chính chung giữa nhiều người dùng.
-- Tích hợp chatbot tư vấn tài chính bằng trí tuệ nhân tạo.
+  Notifications                       View, mark read, mark all read,
+                                      delete, unread count
 
-Các chức năng này có thể được xem xét trong những phiên bản phát triển tiếp theo.
+  Profile                             View account name/email, edit
+                                      display name, request password
+                                      reset, logout, About
+  -----------------------------------------------------------------------
 
-## 6. Đối tượng sử dụng (Target Users)
+### 5.2 Out of Scope -- Current Version
 
-Đối tượng người dùng mục tiêu của MoneyMate là những cá nhân có nhu cầu quản lý tài chính cá nhân.
+-   Automatic bank transaction synchronization.
+-   Bank transfers, payment processing, or bill payment.
+-   Investment portfolio management or financial advice.
+-   Shared household or multi-user budgets.
+-   Business accounting.
+-   AI chatbot or financial forecasting.
+-   Operating-system push notifications.
+-   Data export/report download (not implemented in inspected screens).
 
-| Đối tượng | Nhu cầu |
-|---|---|
-| Sinh viên | Theo dõi tiền sinh hoạt, chi phí học tập và các khoản chi tiêu hằng ngày. |
-| Nhân viên văn phòng | Quản lý thu nhập, chi tiêu và ngân sách hằng tháng. |
-| Người đi làm | Theo dõi nhiều nguồn thu nhập và các khoản chi tiêu cá nhân. |
-| Người muốn quản lý tài chính | Tổng hợp giao dịch và đánh giá tình hình tài chính cá nhân. |
+## 6. Product and Technical Context
 
-## 7. Các chức năng chính (Key Features)
+  -----------------------------------------------------------------------
+  Item                                Current baseline
+  ----------------------------------- -----------------------------------
+  Client                              Flutter mobile application
 
-### 7.1. Authentication – Xác thực người dùng
-- Đăng ký tài khoản.
-- Đăng nhập.
-- Đăng xuất.
-- Khôi phục mật khẩu.
-- Kiểm tra trạng thái xác thực khi mở ứng dụng.
+  Authentication                      Firebase Authentication
 
-### 7.2. Transaction Management – Quản lý giao dịch
-- Thêm giao dịch thu nhập.
-- Thêm giao dịch chi tiêu.
-- Chỉnh sửa thông tin giao dịch.
-- Xóa giao dịch.
-- Xem danh sách và lịch sử giao dịch.
-- Phân loại giao dịch.
+  Database                            Cloud Firestore
 
-### 7.3. Wallet Management – Quản lý ví
-- Thêm ví mới.
-- Chỉnh sửa thông tin ví.
-- Xóa ví.
-- Theo dõi số dư của từng ví.
+  Firebase project ID                 `moneymate-d18f2`
 
-### 7.4. Category Management – Quản lý danh mục
-- Xem danh sách danh mục.
-- Thêm danh mục.
-- Chỉnh sửa danh mục.
-- Xóa danh mục.
+  Confirmed FlutterFire               Android and Web
+  configurations                      
 
-### 7.5. Budget Management – Quản lý ngân sách
-- Thiết lập ngân sách.
-- Chỉnh sửa ngân sách.
-- Xóa ngân sách.
-- Theo dõi tình hình sử dụng ngân sách.
+  Android application ID              `com.example.moneymate`
 
-### 7.6. Statistics – Thống kê tài chính
-- Theo dõi tổng thu nhập.
-- Theo dõi tổng chi tiêu.
-- Xem số liệu thống kê tài chính.
-- Đánh giá tình hình thu chi theo dữ liệu giao dịch.
+  Data organization                   User-scoped collections under
+                                      `users/{uid}/...` in service code
 
-### 7.7. Notifications – Thông báo
-- Hiển thị thông báo trong ứng dụng.
-- Theo dõi các thông báo liên quan đến hoạt động của người dùng.
+  UI theme                            Pink and white
 
-### 7.8. Profile Management – Quản lý hồ sơ
-- Xem thông tin cá nhân.
-- Quản lý thông tin hồ sơ.
-- Đăng xuất tài khoản.
+  Currency display                    VND (`đ`)
 
-## 8. Giả định và ràng buộc (Assumptions & Constraints)
+  Date display in transaction         dd/mm/yyyy
+  list/forms                          
+  -----------------------------------------------------------------------
 
-### 8.1. Giả định (Assumptions)
+The presence of user-scoped document paths in client code does not prove
+that deployed Firestore Security Rules enforce access control. Rules
+were not found in the local repository and have not been verified in
+Firebase Console.
 
-- Người dùng có thiết bị di động tương thích với ứng dụng.
-- Người dùng có kết nối Internet khi sử dụng các chức năng cần truy cập Firebase.
-- Mỗi người dùng sử dụng tài khoản riêng để quản lý dữ liệu tài chính.
-- Người dùng chủ động nhập thông tin giao dịch vào hệ thống.
-- Dữ liệu giao dịch được người dùng cung cấp là cơ sở để hệ thống thống kê tài chính.
+## 7. Important Calculation Definitions
 
-### 8.2. Ràng buộc (Constraints)
+-   **Dashboard net balance:** total recorded income minus total
+    recorded expense across transactions. Wallet initial balances are
+    not included.
+-   **Wallet balance:** wallet initial balance plus income transactions
+    linked to that wallet minus linked expense transactions.
+-   **Monthly statistics:** transactions whose transaction date falls in
+    the selected calendar month.
+-   **Budget spending:** expense transactions matching the budget
+    category name and month.
 
-- Ứng dụng được phát triển bằng Flutter.
-- Firebase Authentication được sử dụng để xác thực người dùng.
-- Cloud Firestore được sử dụng để lưu trữ dữ liệu.
-- Phạm vi chức năng phụ thuộc vào phiên bản hiện tại của ứng dụng.
-- Độ chính xác của số liệu thống kê phụ thuộc vào dữ liệu giao dịch do người dùng nhập.
+The dashboard balance and total wallet balance may therefore differ by
+design.
 
----
+## 8. Known Limitations and Risks
 
-## 9. Kết luận (Conclusion)
+  -----------------------------------------------------------------------
+  ID                      Limitation / risk       Status
+  ----------------------- ----------------------- -----------------------
+  L-01                    Firestore deployed      Open verification
+                          security rules not      
+                          verified                
 
-MoneyMate hướng đến việc giải quyết những khó khăn phổ biến trong quản lý tài chính cá nhân thông qua một ứng dụng di động tập trung.
+  L-02                    Transaction update      Observed in source
+                          writes a new server     
+                          timestamp to            
+                          `createdAt` through     
+                          model serialization     
 
-Với các chức năng quản lý giao dịch, ví tiền, danh mục, ngân sách và thống kê, ứng dụng hỗ trợ người dùng theo dõi hoạt động tài chính và nâng cao khả năng kiểm soát chi tiêu.
+  L-03                    Category                Observed in source
+                          deletion/rename does    
+                          not protect or migrate  
+                          existing                
+                          transaction/budget      
+                          references              
 
-Tài liệu Project Overview là cơ sở ban đầu để tiếp tục phân tích yêu cầu nghiệp vụ, xác định yêu cầu chức năng và xây dựng các tài liệu BA chi tiết hơn cho dự án.
+  L-04                    Budget matching uses    Observed in source
+                          category name rather    
+                          than stable category ID 
+
+  L-05                    Budget duplicate        Observed in service
+                          validation is           
+                          client-side and not     
+                          atomic                  
+
+  L-06                    Budget alert generation Observed in source
+                          is screen/data-change   
+                          driven, not background  
+                          monitoring              
+
+  L-07                    Notification type       Observed in source
+                          `danger` is not         
+                          recognized as the red   
+                          `exceeded` type by      
+                          notification UI         
+
+  L-08                    Widget test only checks Observed in test file
+                          that `MoneyMateApp()`   
+                          is non-null; it does    
+                          not pump or test UI     
+                          behavior                
+
+  L-09                    No automated            Not performed / not
+                          acceptance/UAT evidence evidenced
+                          was provided            
+  -----------------------------------------------------------------------
+
+## 9. Assumptions and Constraints
+
+### Assumptions
+
+-   Users manually enter transaction data.
+-   User-provided data is the basis for summaries and budgets.
+-   Users have internet access when Firebase operations require it.
+-   Each account is intended to manage its own financial records.
+
+### Constraints
+
+-   Scope is limited to the inspected application version.
+-   The client is built with Flutter and Firebase services.
+-   Financial summaries depend on the completeness and accuracy of
+    user-entered data.
+-   Security, performance, and usability have not been formally audited
+    or measured.
+
+## 10. Documentation Set
+
+  -----------------------------------------------------------------------
+  Document                            Purpose
+  ----------------------------------- -----------------------------------
+  01 Project Overview                 Product context, scope, objectives
+                                      and baseline
+
+  02 Stakeholder Analysis             Actual and simulated portfolio
+                                      stakeholder perspectives
+
+  03 BRD                              Business-level requirements, rules
+                                      and acceptance criteria
+
+  04 FRD                              Detailed functional behavior and
+                                      validation
+  -----------------------------------------------------------------------
+
+## 11. Conclusion
+
+MoneyMate is a personal finance tracking portfolio application with
+implemented transaction, wallet, category, budget, statistics,
+notification, authentication, and profile features. This document set
+describes the inspected implementation as a retrospective BA exercise.
+Any future enhancement or unverified behavior is separated from the
+current baseline.
