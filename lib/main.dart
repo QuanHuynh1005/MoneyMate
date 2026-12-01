@@ -10,6 +10,7 @@ import 'screens/categories/categories_screen.dart';
 import 'screens/wallets/wallets_screen.dart';
 import 'screens/budgets/budgets_screen.dart';
 import 'screens/statistics/statistics_screen.dart';
+import 'screens/profile/profile_screen.dart';
 
 import 'firebase_options.dart';
 
@@ -1263,9 +1264,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: 'Logout',
-            icon: const Icon(Icons.logout),
-            onPressed: () => _logout(context),
+            tooltip: 'Profile',
+            icon: const Icon(Icons.person_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const ProfileScreen(),
+                ),
+              );
+            },
           ),
         ],
       )
