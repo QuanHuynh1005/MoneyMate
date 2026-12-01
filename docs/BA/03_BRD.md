@@ -1,257 +1,212 @@
-# MONEYMATE -- TÀI LIỆU YÊU CẦU NGHIỆP VỤ (BRD)
+# MoneyMate -- Business Requirements Document (BRD)
 
-**Phiên bản:** 2.0\
-**Trạng thái:** Bản nháp -- BA Portfolio\
-**Cơ sở:** Phân tích ngược từ mã nguồn hiện có, cập nhật 01/12/2026
-
-> Tài liệu mô tả yêu cầu nghiệp vụ được suy ra từ sản phẩm đã xây dựng.
-> Các vấn đề, mục tiêu và ưu tiên chưa được stakeholder thực tế xác
-> nhận.
+  Thuộc tính      Nội dung
+  --------------- -----------------------------------------------
+  Tài liệu        BRD
+  Phiên bản       1.0
+  Trạng thái      Draft
+  Ngày cập nhật   01/12/2026
+  Cơ sở           Chức năng hiện có trong source code MoneyMate
 
 ## 1. Mục đích
 
-Mô tả nhu cầu nghiệp vụ, phạm vi, yêu cầu cấp nghiệp vụ, quy tắc, tiêu
-chí chấp nhận và mối liên hệ giữa các yêu cầu của MoneyMate.
+BRD này ghi nhận phạm vi nghiệp vụ MoneyMate đang hỗ trợ theo ứng dụng
+đã xây dựng. Vì dự án được mô tả theo source code, các mục tiêu và nhu
+cầu không có tài liệu xác nhận từ người dùng được xem là mô tả mục đích
+của chức năng, không phải kết quả khảo sát.
 
-## 2. Bối cảnh và vấn đề
+## 2. Mô tả nghiệp vụ hiện tại
 
-  Mã      Vấn đề nghiệp vụ giả định
-  ------- ----------------------------------------------------
-  PB-01   Khó tập trung và quản lý các giao dịch thu/chi
-  PB-02   Thiếu tổng quan thu nhập, chi tiêu và thu chi ròng
-  PB-03   Khó phân loại và phân tích cơ cấu chi tiêu
-  PB-04   Khó theo dõi mức chi so với ngân sách
-  PB-05   Cần tra cứu giao dịch theo nội dung và điều kiện
+MoneyMate cho phép người dùng: - Đăng ký/đăng nhập và quản lý phiên. -
+Ghi nhận giao dịch thu và chi. - Phân loại giao dịch theo danh mục. -
+Gắn giao dịch với ví. - Thiết lập ngân sách chi theo danh mục và
+tháng. - Xem tổng hợp thu/chi và thống kê theo tháng. - Nhận và quản lý
+thông báo trong ứng dụng. - Xem/sửa một số thông tin hồ sơ.
 
-## 3. Mục tiêu nghiệp vụ
+## 3. Phạm vi
 
-  Mã      Mục tiêu
-  ------- --------------------------------------------------------
-  BO-01   Tập trung dữ liệu tài chính cá nhân trong một ứng dụng
-  BO-02   Hỗ trợ ghi nhận và quản lý giao dịch
-  BO-03   Quản lý ví và số dư theo giao dịch liên kết
-  BO-04   Phân loại thu/chi bằng danh mục
-  BO-05   Theo dõi hạn mức ngân sách theo tháng
-  BO-06   Cung cấp tổng quan và thống kê thu chi
-  BO-07   Thể hiện quy trình phân tích nghiệp vụ trong portfolio
-
-## 4. Phạm vi
-
-### 4.1. Trong phạm vi
-
-Xác thực tài khoản; dashboard; giao dịch; ví; danh mục; ngân sách; thống
-kê theo tháng; thông báo trong ứng dụng; hồ sơ người dùng.
-
-### 4.2. Ngoài phạm vi
-
-Đồng bộ ngân hàng, chuyển tiền/thanh toán, quản lý đầu tư chuyên sâu,
-tài chính nhóm/doanh nghiệp, chatbot AI, thông báo đẩy hệ điều hành và
-xuất báo cáo.
-
-## 5. Yêu cầu nghiệp vụ
-
-Mức ưu tiên dưới đây là đề xuất phục vụ portfolio, chưa được stakeholder
-phê duyệt.
+### 3.1 Phạm vi hiện có
 
   -----------------------------------------------------------------------
-  Mã                Yêu cầu nghiệp vụ Ưu tiên đề xuất   Phân hệ
-  ----------------- ----------------- ----------------- -----------------
-  BR-01             Người dùng có thể Cao               Xác thực
-                    đăng ký và truy                     
-                    cập tài khoản cá                    
-                    nhân                                
-
-  BR-02             Người dùng có thể Cao               Giao dịch
-                    ghi nhận và quản                    
-                    lý giao dịch                        
-                    thu/chi                             
-
-  BR-03             Người dùng có thể Cao               Ví
-                    quản lý các ví và                   
-                    theo dõi số dư ví                   
-
-  BR-04             Người dùng có thể Cao               Danh mục
-                    quản lý danh mục                    
-                    thu/chi                             
-
-  BR-05             Người dùng có thể Cao               Ngân sách
-                    đặt và theo dõi                     
-                    ngân sách theo                      
-                    danh mục/tháng                      
-
-  BR-06             Người dùng có thể Cao               Dashboard
-                    xem tổng quan                       
-                    tình hình thu chi                   
-
-  BR-07             Người dùng có thể Trung bình        Thống kê
-                    xem thống kê tài                    
-                    chính theo tháng                    
-
-  BR-08             Người dùng có thể Trung bình        Thông báo
-                    nhận và quản lý                     
-                    thông báo trong                     
-                    ứng dụng                            
-
-  BR-09             Người dùng có thể Trung bình        Hồ sơ
-                    xem và cập nhật                     
-                    một số thông tin                    
-                    hồ sơ                               
-
-  BR-10             Dữ liệu của người Cao -- yêu cầu    Bảo mật
-                    dùng cần được     cần xác minh      
-                    truy cập theo tài                   
-                    khoản phù hợp                       
-  -----------------------------------------------------------------------
-
-## 6. Quy tắc nghiệp vụ
-
-  -----------------------------------------------------------------------
-  Mã                                  Quy tắc
-  ----------------------------------- -----------------------------------
-  BR-R01                              Giao dịch phải thuộc loại thu nhập
-                                      hoặc chi tiêu
-
-  BR-R02                              Số tiền giao dịch phải lớn hơn 0
-
-  BR-R03                              Giao dịch phải có tiêu đề, danh mục
-                                      và ví theo kiểm tra giao diện hiện
-                                      tại
-
-  BR-R04                              Danh mục được chọn phải phù hợp với
-                                      loại giao dịch
-
-  BR-R05                              Số dư ví = số dư ban đầu + thu nhập
-                                      liên kết − chi tiêu liên kết
-
-  BR-R06                              Dashboard tính số dư thu chi = tổng
-                                      thu − tổng chi, không cộng số dư
-                                      ban đầu của ví
-
-  BR-R07                              Ngân sách áp dụng cho danh mục chi
-                                      tiêu và tháng `YYYY-MM`
-
-  BR-R08                              Chi tiêu ngân sách được cộng theo
-                                      tên danh mục và tháng của giao dịch
-
-  BR-R09                              Cảnh báo ngân sách từ 80%; thông
-                                      báo mức vượt từ 100%
-
-  BR-R10                              Dữ liệu service được truy vấn trong
-                                      nhánh `users/{uid}`; rules đang
-                                      triển khai chưa được xác minh
-  -----------------------------------------------------------------------
-
-## 7. Tiêu chí chấp nhận nghiệp vụ
-
-  -----------------------------------------------------------------------
-  Mã                                  Tiêu chí
-  ----------------------------------- -----------------------------------
-  BAC-01                              Người dùng có thể đăng ký/đăng nhập
-                                      bằng email và mật khẩu hợp lệ
-
-  BAC-02                              Giao dịch hợp lệ được lưu và xuất
-                                      hiện trong danh sách
-
-  BAC-03                              Giao dịch có thể tìm kiếm và lọc
-                                      theo các điều kiện được hỗ trợ
-
-  BAC-04                              Số dư ví phản ánh số dư ban đầu và
-                                      giao dịch liên kết
-
-  BAC-05                              Ngân sách hiển thị số đã chi, hạn
-                                      mức và số còn/vượt
-
-  BAC-06                              Thống kê hiển thị tổng thu, tổng
-                                      chi, thu chi ròng của tháng chọn
-
-  BAC-07                              Người dùng có thể đánh dấu và xóa
-                                      thông báo
-
-  BAC-08                              Hồ sơ hiển thị thông tin Firebase
-                                      Auth và cho phép sửa tên
-  -----------------------------------------------------------------------
-
-## 8. Giả định
-
--   Người dùng tự nhập giao dịch.
--   Người dùng có kết nối Internet khi sử dụng chức năng Firebase.
--   Dữ liệu nhập vào là cơ sở tính toán.
--   Mỗi tài khoản quản lý dữ liệu riêng.
--   Nhóm người dùng mục tiêu và vấn đề nghiệp vụ là giả định cần kiểm
-    chứng.
-
-## 9. Ràng buộc và phụ thuộc
-
--   Flutter/Dart cho ứng dụng.
--   Firebase Authentication cho xác thực.
--   Cloud Firestore cho lưu trữ.
--   Các chức năng dữ liệu phụ thuộc vào đăng nhập và kết nối Firebase.
--   Bảo mật thực tế phụ thuộc vào Firestore Security Rules; rules triển
-    khai chưa được kiểm tra.
-
-## 10. Rủi ro và vấn đề
-
-  -----------------------------------------------------------------------
-  Mã                      Rủi ro / vấn đề         Tác động
+  ID                      Nhóm nghiệp vụ          Mô tả
   ----------------------- ----------------------- -----------------------
-  OI-01                   Chưa xác minh Firestore Có thể ảnh hưởng quyền
-                          Security Rules đang     riêng tư dữ liệu
-                          triển khai              
+  BR-01                   Tài khoản               Đăng ký, đăng nhập,
+                                                  quên mật khẩu, đăng
+                                                  xuất
 
-  OI-02                   Xóa danh mục chưa kiểm  Dữ liệu lịch sử hoặc
-                          tra giao dịch/ngân sách tính ngân sách có thể
-                          tham chiếu              không nhất quán
+  BR-02                   Giao dịch               CRUD giao dịch thu/chi
 
-  OI-03                   Ngân sách lưu tên danh  Đổi tên danh mục có thể
-                          mục thay vì ID          làm sai đối chiếu
+  BR-03                   Danh mục                Quản lý danh mục
+                                                  income/expense
 
-  OI-04                   Cập nhật giao dịch có   Thời điểm tạo ban đầu
-                          thể ghi lại `createdAt` có thể bị thay đổi
+  BR-04                   Ví                      Quản lý ví và tính số
+                                                  dư
 
-  OI-05                   Loại thông báo `danger` Mức hiển thị cảnh báo
-                          không được UI nhận diện có thể không đúng màu
-                          như `exceeded`          
+  BR-05                   Ngân sách               Quản lý hạn mức theo
+                                                  danh mục chi và tháng
 
-  OI-06                   Kiểm tra trùng ngân     Có thể phát sinh trùng
-                          sách thực hiện phía     trong thao tác đồng
-                          client                  thời
+  BR-06                   Tổng quan               Dashboard tổng
+                                                  thu/chi/số dư và giao
+                                                  dịch gần đây
 
-  OI-07                   Widget test hiện chỉ    Chưa chứng minh các
-                          kiểm tra object được    luồng UI hoạt động
-                          tạo                     
+  BR-07                   Thống kê                Tổng hợp theo tháng và
+                                                  theo danh mục chi
+
+  BR-08                   Thông báo               Thông báo ngân sách
+                                                  trong ứng dụng và thao
+                                                  tác đọc/xóa
+
+  BR-09                   Hồ sơ                   Xem thông tin, sửa
+                                                  displayName, reset
+                                                  password
   -----------------------------------------------------------------------
 
-## 11. Truy vết yêu cầu
+## 4. Quy tắc nghiệp vụ hiện tại
+
+  ---------------------------------------------------------------------
+  ID                                 Quy tắc
+  ---------------------------------- ----------------------------------
+  BRule-01                           Giao dịch có type income hoặc
+                                     expense
+
+  BRule-02                           Transaction title không được rỗng
+                                     sau trim
+
+  BRule-03                           Transaction amount phải lớn hơn 0
+
+  BRule-04                           Form giao dịch yêu cầu category và
+                                     wallet
+
+  BRule-05                           Dashboard balance = tổng income −
+                                     tổng expense
+
+  BRule-06                           Wallet balance = initialBalance +
+                                     income liên kết − expense liên kết
+
+  BRule-07                           Budget được lưu theo category và
+                                     month `YYYY-MM`
+
+  BRule-08                           Budget spent tính expense cùng tên
+                                     category và cùng tháng
+
+  BRule-09                           Ngưỡng \>=80% tạo warning; \>=100%
+                                     tạo danger notification
+
+  BRule-10                           Category name không trùng trong
+                                     cùng type; khác type có thể trùng
+
+  BRule-11                           Wallet name không trùng không phân
+                                     biệt hoa/thường
+
+  BRule-12                           Budget trùng category + month bị
+                                     chặn bởi kiểm tra hiện tại
+
+  BRule-13                           Service truy vấn theo UID đang
+                                     đăng nhập
+
+  BRule-14                           Màn hình Wallet chặn xóa ví nếu có
+                                     giao dịch liên kết
+
+  BRule-15                           Category delete hiện chưa kiểm tra
+                                     giao dịch/ngân sách tham chiếu
+  ---------------------------------------------------------------------
+
+## 5. Tiêu chí nghiệp vụ tương ứng với chức năng hiện có
+
+Các tiêu chí dưới đây là mô tả kết quả cần quan sát khi kiểm thử; chưa
+phải kết quả test đã thực hiện.
+
+  ---------------------------------------------------------------------
+  ID                                 Tiêu chí
+  ---------------------------------- ----------------------------------
+  AC-01                              Đăng nhập thành công thì ứng dụng
+                                     điều hướng vào Dashboard
+
+  AC-02                              Thêm giao dịch hợp lệ thì giao
+                                     dịch xuất hiện trong danh sách
+
+  AC-03                              Sửa/xóa giao dịch thì dữ liệu danh
+                                     sách được cập nhật
+
+  AC-04                              Số dư ví thay đổi theo giao dịch
+                                     gắn với ví
+
+  AC-05                              Budget hiển thị limit, spent và
+                                     remaining theo category/month
+
+  AC-06                              Budget tạo notification khi đạt
+                                     ngưỡng 80% và 100%
+
+  AC-07                              Statistics hiển thị tổng income,
+                                     expense, net và expense theo
+                                     category trong tháng
+
+  AC-08                              Các service truy vấn dữ liệu dưới
+                                     UID hiện tại; cần kiểm tra
+                                     Security Rules để xác minh quyền
+                                     truy cập backend
+  ---------------------------------------------------------------------
+
+## 6. Vấn đề / hạn chế đã nhận diện từ code
 
   -----------------------------------------------------------------------
-  Yêu cầu nghiệp vụ                   Yêu cầu chức năng liên quan
-  ----------------------------------- -----------------------------------
-  BR-01                               FR-AUTH-01 đến FR-AUTH-04
+  ID                      Vấn đề                  Ghi chú
+  ----------------------- ----------------------- -----------------------
+  ISSUE-01                Chưa xác minh Firestore Repo không có
+                          rules đang deploy       `firestore.rules` trong
+                                                  lần rà soát
 
-  BR-02                               FR-TRANS-01 đến FR-TRANS-09
+  ISSUE-02                Budget duplicate check  Chưa đảm bảo chống thao
+                          phía client             tác đồng thời
 
-  BR-03                               FR-WALLET-01 đến FR-WALLET-05
+  ISSUE-03                Budget lưu category     Đổi tên category có thể
+                          bằng tên                ảnh hưởng tính spent
 
-  BR-04                               FR-CAT-01 đến FR-CAT-04
+  ISSUE-04                Category delete chưa    Có thể còn
+                          kiểm tra tham chiếu     transaction/budget dùng
+                                                  tên danh mục cũ
 
-  BR-05                               FR-BUD-01 đến FR-BUD-06
+  ISSUE-05                Transaction update ghi  Có thể thay đổi thời
+                          createdAt               điểm tạo ban đầu
+                          serverTimestamp         
 
-  BR-06                               FR-DASH-01
+  ISSUE-06                Dashboard balance và    Dashboard không cộng
+                          tổng wallet balance     initialBalance
+                          khác công thức          
 
-  BR-07                               FR-STAT-01 đến FR-STAT-04
+  ISSUE-07                Budget gửi type danger, Type cần thống nhất
+                          Notifications screen    
+                          nhận diện exceeded là   
+                          màu đỏ                  
 
-  BR-08                               FR-NOTI-01 đến FR-NOTI-05
-
-  BR-09                               FR-PRO-01 đến FR-PRO-05
-
-  BR-10                               Yêu cầu bảo mật cần xác minh; chưa
-                                      có FR/rules triển khai được xác
-                                      nhận
+  ISSUE-08                Test hiện tại chưa kiểm Test chỉ expect object
+                          thử UI/nghiệp vụ        MoneyMateApp không null
   -----------------------------------------------------------------------
 
-## 12. Kết luận
+## 7. Giả định / nội dung chưa xác minh
 
-BRD này mô tả yêu cầu nghiệp vụ của MoneyMate theo hiện trạng mã nguồn
-và các giả định được đánh dấu. Các yêu cầu bảo mật, nhu cầu người dùng
-và tiêu chí nghiệm thu cần được xác minh nếu dự án chuyển sang sản phẩm
-thực tế.
+-   Nhu cầu sử dụng thực tế của người dùng chưa được khảo sát.
+-   Mức độ dễ sử dụng chưa được usability test.
+-   Firestore Security Rules đang deploy chưa được xác minh.
+-   Hiệu năng và khả năng xử lý dữ liệu lớn chưa được đo.
+-   Chưa có UAT hoặc sign-off được ghi nhận.
+
+## 8. Traceability BRD -- module
+
+  BR      Module
+  ------- --------------------------
+  BR-01   Authentication, Profile
+  BR-02   Transactions
+  BR-03   Categories, Transactions
+  BR-04   Wallets, Transactions
+  BR-05   Budgets, Notifications
+  BR-06   Dashboard
+  BR-07   Statistics
+  BR-08   Budgets, Notifications
+  BR-09   Profile
+
+## 9. Ghi chú
+
+BRD này mô tả phạm vi hiện tại của MoneyMate, không phải roadmap. Nếu bổ
+sung tính năng mới, cần tạo yêu cầu riêng và ghi trạng thái "Chưa triển
+khai" cho đến khi có trong ứng dụng.

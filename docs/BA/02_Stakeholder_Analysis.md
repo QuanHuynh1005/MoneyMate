@@ -1,128 +1,98 @@
-# MONEYMATE -- PHÂN TÍCH BÊN LIÊN QUAN
+# MoneyMate -- Stakeholder Analysis
 
-**Phiên bản:** 2.0\
-**Trạng thái:** Bản nháp -- BA Portfolio\
-**Cơ sở:** Phân tích ngược từ mã nguồn
+  Thuộc tính      Nội dung
+  --------------- ----------------------
+  Tài liệu        Stakeholder Analysis
+  Phiên bản       1.0
+  Trạng thái      Draft
+  Ngày cập nhật   01/12/2026
 
-> Đây là dự án portfolio do một cá nhân thực hiện. Các vai trò BA,
-> Developer và Tester được mô phỏng để trình bày góc nhìn dự án; không
-> hàm ý có một nhóm dự án thực tế hoặc đã tiến hành phỏng vấn/xác nhận
-> yêu cầu.
+## 1. Phạm vi phân tích
 
-## 1. Mục đích
+MoneyMate là dự án ứng dụng cá nhân. Phần phân tích dưới đây xác định
+các vai trò liên quan đến việc xây dựng, sử dụng và vận hành ứng dụng.
+Đây không phải kết quả phỏng vấn stakeholder; chưa có biên bản phỏng vấn
+hoặc xác nhận yêu cầu từ người dùng bên ngoài.
 
-Xác định các bên liên quan, nhu cầu và mức độ ảnh hưởng nhằm làm rõ góc
-nhìn nghiệp vụ của MoneyMate.
-
-## 2. Danh sách bên liên quan
+## 2. Stakeholder
 
   -----------------------------------------------------------------------
-  Mã                Bên liên quan /   Tính chất         Nhu cầu / mối
-                    vai trò                             quan tâm
+  ID                Vai trò           Liên quan đến     Nhu cầu / mối
+                                      MoneyMate         quan tâm
   ----------------- ----------------- ----------------- -----------------
-  ST-01             Chủ dự án / người Vai trò thực tế   Hoàn thành ứng
-                    thực hiện         trong portfolio   dụng, mô tả đúng
-                                                        phạm vi và tạo
-                                                        sản phẩm minh
-                                                        chứng năng lực
+  ST-01             Người thực hiện   Phân tích, phát   Nắm rõ phạm vi,
+                    dự án             triển và hoàn     hành vi hiện tại
+                                      thiện ứng dụng    và các điểm cần
+                                                        cải thiện
 
-  ST-02             Người dùng cá     Nhóm người dùng   Ghi nhận thu chi
-                    nhân mục tiêu     giả định          dễ dàng, xem số
-                                                        dư, phân loại và
-                                                        kiểm soát ngân
-                                                        sách
+  ST-02             Người dùng ứng    Sử dụng các chức  Ghi nhận thu/chi,
+                    dụng              năng tài chính cá quản lý ví/danh
+                                      nhân              mục/ngân sách,
+                                                        xem tổng hợp
 
-  ST-03             BA                Vai trò mô phỏng  Làm rõ phạm vi,
-                                      do người thực     yêu cầu, quy tắc
-                                      hiện đảm nhiệm    nghiệp vụ và truy
-                                                        vết
+  ST-03             Firebase services Xác thực và lưu   Cấu hình dịch vụ,
+                                      trữ dữ liệu       truy cập dữ liệu
+                                                        đúng tài khoản
 
-  ST-04             Developer         Vai trò mô phỏng  Yêu cầu rõ ràng,
-                                      do người thực     dữ liệu nhất
-                                      hiện đảm nhiệm    quán, xử lý lỗi
-                                                        và luồng nghiệp
-                                                        vụ khả thi
-
-  ST-05             Tester            Vai trò mô phỏng  Yêu cầu có thể
-                                      do người thực     kiểm thử, điều
-                                      hiện đảm nhiệm    kiện đầu vào/đầu
-                                                        ra và các trường
-                                                        hợp ngoại lệ
+  ST-04             Người xem         Đánh giá dự án và Tài liệu rõ ràng,
+                    portfolio / nhà   tài liệu          có căn cứ từ ứng
+                    tuyển dụng                          dụng và phân biệt
+                                                        chức năng hiện
+                                                        có/chưa có
   -----------------------------------------------------------------------
 
-## 3. Nhu cầu người dùng mục tiêu
+## 3. Vai trò và giới hạn
 
-Các nhu cầu dưới đây là giả định từ chức năng đã xây dựng, chưa được xác
-nhận qua phỏng vấn: - Tạo và quản lý giao dịch thu/chi. - Liên kết giao
-dịch với ví và danh mục. - Theo dõi số dư ví. - Thiết lập ngân sách theo
-danh mục/tháng. - Nhận cảnh báo khi gần hoặc vượt hạn mức. - Xem thống
-kê theo tháng. - Bảo vệ dữ liệu cá nhân theo tài khoản.
+-   ST-01 là người thực hiện dự án; các vai trò BA/Developer/Tester có
+    thể do cùng một người đảm nhiệm trong dự án portfolio.
+-   ST-02 là nhóm người dùng mục tiêu theo chức năng ứng dụng; chưa có
+    dữ liệu khảo sát hoặc xác nhận usability.
+-   ST-03 là phụ thuộc kỹ thuật, không phải stakeholder nghiệp vụ trực
+    tiếp.
+-   ST-04 là đối tượng đọc tài liệu portfolio, không tham gia vận hành
+    ứng dụng.
 
-## 4. Ma trận ảnh hưởng và quan tâm
+## 4. Mối quan tâm theo stakeholder
 
-  -----------------------------------------------------------------------
-  Bên liên quan     Mức ảnh hưởng     Mức quan tâm      Cách tiếp cận đề
-                                                        xuất
-  ----------------- ----------------- ----------------- -----------------
-  Chủ dự án         Cao               Cao               Theo dõi tiến độ,
-                                                        phạm vi, chất
-                                                        lượng và quyết
-                                                        định ưu tiên
+### ST-02 -- Người dùng ứng dụng
 
-  Người dùng mục    Cao               Cao               Đề xuất phỏng
-  tiêu                                                  vấn/khảo sát và
-                                                        kiểm thử khả dụng
-                                                        nếu có người dùng
-                                                        thực
+Các màn hình hiện có phục vụ ghi nhận giao dịch, theo dõi ví, danh mục,
+ngân sách, thống kê và hồ sơ. Những nhu cầu cụ thể ngoài các chức năng
+này chưa được xác minh.
 
-  BA (mô phỏng)     Cao               Cao               Duy trì tài liệu,
-                                                        quy tắc nghiệp vụ
-                                                        và truy vết
+### ST-03 -- Firebase
 
-  Developer (mô     Cao               Cao               Đối chiếu yêu cầu
-  phỏng)                                                với kiến trúc và
-                                                        mã nguồn
+Ứng dụng sử dụng Firebase Authentication và Cloud Firestore. Các service
+lấy UID người dùng hiện tại để truy vấn dữ liệu. Firestore Security
+Rules đang deploy chưa được xác minh, vì vậy không kết luận dữ liệu đã
+được bảo vệ đầy đủ chỉ dựa trên query trong client.
 
-  Tester (mô phỏng) Trung bình/Cao    Cao               Xây dựng test
-                                                        scenario, test
-                                                        case và ghi nhận
-                                                        lỗi
-  -----------------------------------------------------------------------
+### ST-04 -- Người đánh giá portfolio
 
-## 5. Kế hoạch giao tiếp đề xuất
+Tài liệu cần mô tả đúng ứng dụng, có mã yêu cầu và traceability, đồng
+thời nêu các giới hạn đã biết. Không ghi nhận việc stakeholder đã review
+hoặc sign-off nếu chưa thực hiện.
+
+## 5. Kế hoạch xác minh stakeholder (đề xuất, chưa thực hiện)
 
   -----------------------------------------------------------------------
-  Hoạt động               Mục đích                Tần suất / thời điểm
+  Hoạt động               Mục đích                Trạng thái
   ----------------------- ----------------------- -----------------------
-  Rà soát yêu cầu         Xác nhận phạm vi và quy Trước khi triển khai
-                          tắc                     từng phân hệ
+  Cho người dùng thử tạo  Kiểm tra luồng nhập     Chưa thực hiện
+  giao dịch               liệu                    
 
-  Rà soát tài liệu        Kiểm tra tính nhất quán Sau mỗi lần cập nhật
-                          giữa Overview, BRD, FRD lớn
+  Cho người dùng thử tạo  Kiểm tra cách hiểu hạn  Chưa thực hiện
+  ngân sách               mức/ngưỡng              
 
-  Kiểm thử chức năng      Đối chiếu chức năng với Sau khi hoàn thành phân
-                          yêu cầu                 hệ
+  Thu thập phản hồi về    Kiểm tra cách hiểu số   Chưa thực hiện
+  Dashboard               dư                      
 
-  Thu thập phản hồi       Kiểm chứng giả định     Đề xuất thực hiện khi
-                          người dùng              có người dùng thử
-
-  Tổng kết lỗi            Theo dõi lỗi và mức độ  Trong giai đoạn kiểm
-                          ảnh hưởng               thử
+  Xác minh Firebase       Kiểm tra quyền truy cập Chưa thực hiện trong
+  Security Rules          dữ liệu                 tài liệu này
   -----------------------------------------------------------------------
 
-## 6. Giả định và điểm cần xác minh
+## 6. Kết luận
 
--   Người dùng mục tiêu được xác định theo giả định, chưa có persona
-    được nghiên cứu thực tế.
--   Chưa có bằng chứng về phỏng vấn, khảo sát hoặc sign-off.
--   Các ưu tiên yêu cầu trong bộ tài liệu là ưu tiên đề xuất cho
-    portfolio.
--   Nếu triển khai sản phẩm thực tế, cần xác minh nhu cầu, khả năng sử
-    dụng, bảo mật và quy trình xử lý dữ liệu với người dùng/stakeholder
-    phù hợp.
-
-## 7. Kết luận
-
-Phân tích stakeholder trong tài liệu này là bản mô phỏng có ghi rõ giới
-hạn. Tài liệu giúp xác định góc nhìn cần cân nhắc và các hoạt động xác
-minh tiếp theo, không thay thế stakeholder engagement thực tế.
+Stakeholder được xác định theo vai trò có liên quan đến ứng dụng và
+portfolio. Chưa có bằng chứng về phỏng vấn, khảo sát, workshop hoặc
+sign-off; do đó không ghi các hoạt động đó là đã hoàn thành.
