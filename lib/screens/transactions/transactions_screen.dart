@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../../models/transaction_model.dart';
@@ -14,6 +13,13 @@ class TransactionsScreen extends StatefulWidget {
 
 class _TransactionsScreenState extends State<TransactionsScreen> {
   final TransactionService _service = TransactionService();
+  final TextEditingController _searchController = TextEditingController();
+
+  String _searchQuery = '';
+  String _selectedType = 'all';
+  String _selectedCategory = 'all';
+
+  DateTimeRange? _selectedDateRange;
 
   static const Color primaryPink = Color(0xFFE88BAA);
   static const Color backgroundColor = Color(0xFFFFF8FA);
@@ -31,6 +37,89 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
     return '${date.day.toString().padLeft(2, '0')}/'
         '${date.month.toString().padLeft(2, '0')}/'
         '${date.year}';
+  }
+
+  List<MoneyTransaction> _filterTransactions(
+    List<MoneyTransaction> transactions,
+  ) {
+    return transactions.where((transaction) {
+      final query = _searchQuery.trim().toLowerCase();
+
+      final matchesSearch = query.isEmpty ||
+          transaction.title.toLowerCase().contains(query) ||
+          transaction.note.toLowerCase().contains(query) ||
+          transaction.category.toLowerCase().contains(query);
+
+      final matchesType = _selectedType == 'all' ||
+          transaction.type == _selectedType;
+
+      final matchesCategory = _selectedCategory == 'all' ||
+          transaction.category == _selectedCategory;
+
+      final matchesDate = _selectedDateRange == null ||
+          (!transaction.date.isBefore(
+                DateTime(
+                  _selectedDateRange!.start.year,
+                  _selectedDateRange!.start.month,
+                  _selectedDateRange!.start.day,
+                ),
+              ) &&
+              !transaction.date.isAfter(
+                DateTime(
+                  _selectedDateRange!.end.year,
+                  _selectedDateRange!.end.month,
+                  _selectedDateRange!.end.day,
+                  23,
+                  59,
+                  59,
+                ),
+              ));
+
+      return matchesSearch &&
+          matchesType &&
+          matchesCategory &&
+          matchesDate;
+    }).toList();
+  }
+
+  Future<void> _selectDateRange() async {
+    final now = DateTime.now();
+
+    final picked = await showDateRangePicker(
+      context: context,
+      firstDate: DateTime(2020),
+      lastDate: DateTime(now.year + 5),
+      initialDateRange: _selectedDateRange,
+    );
+
+    if (picked != null && mounted) {
+      setState(() {
+        _selectedDateRange = picked;
+      });
+    }
+  }
+
+  void _clearFilters() {
+    _searchController.clear();
+
+    setState(() {
+      _searchQuery = '';
+      _selectedType = 'all';
+      _selectedCategory = 'all';
+      _selectedDateRange = null;
+    });
+  }
+
+  void _searchTransactions() {
+    setState(() {
+      _searchQuery = _searchController.text.trim();
+    });
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
   }
 
   Future<void> _openAddTransaction() async {
@@ -91,7 +180,9 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Transaction deleted successfully')),
+        const SnackBar(
+          content: Text('Transaction deleted successfully'),
+        ),
       );
     } catch (e) {
       if (!mounted) return;
@@ -292,6 +383,147 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
     );
   }
 
+  Widget _buildSearchAndFilters(
+    List<MoneyTransaction> transactions,
+  ) {
+    final categories = transactions
+        .map((transaction) => transaction.category)
+        .toSet()
+        .toList()
+      ..sort();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          controller: _searchController,
+          textInputAction: TextInputAction.search,
+          onSubmitted: (_) => _searchTransactions(),
+          decoration: InputDecoration(
+            hintText: 'Search transactions...',
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: IconButton(
+              tooltip: 'Search',
+              icon: const Icon(Icons.search),
+              onPressed: _searchTransactions,
+            ),
+            filled: true,
+            fillColor: Colors.white,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide.none,
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                value: _selectedType,
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: Colors.white,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                items: const [
+                  DropdownMenuItem(
+                    value: 'all',
+                    child: Text('All types'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'income',
+                    child: Text('Income'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'expense',
+                    child: Text('Expense'),
+                  ),
+                ],
+                onChanged: (value) {
+                  if (value == null) return;
+                  setState(() {
+                    _selectedType = value;
+                  });
+                },
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                value: _selectedCategory,
+                isExpanded: true,
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: Colors.white,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide.none,
+                  ),
+                ),
+                items: [
+                  const DropdownMenuItem(
+                    value: 'all',
+                    child: Text('All categories'),
+                  ),
+                  ...categories.map(
+                    (category) => DropdownMenuItem(
+                      value: category,
+                      child: Text(
+                        category,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+                ],
+                onChanged: (value) {
+                  if (value == null) return;
+                  setState(() {
+                    _selectedCategory = value;
+                  });
+                },
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: _selectDateRange,
+                icon: const Icon(Icons.calendar_month),
+                label: Text(
+                  _selectedDateRange == null
+                      ? 'Date range'
+                      : '${formatDate(_selectedDateRange!.start)} - '
+                          '${formatDate(_selectedDateRange!.end)}',
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            TextButton(
+              onPressed: _clearFilters,
+              child: const Text('Clear'),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -327,22 +559,25 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
               );
             }
 
-            final transactions = snapshot.data ?? [];
+            final allTransactions = snapshot.data ?? [];
+            final transactions = _filterTransactions(allTransactions);
 
             return ListView(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
               children: [
-                _buildSummaryCard(transactions),
-                const SizedBox(height: 26),
-                const Text(
-                  'Recent Transactions',
-                  style: TextStyle(
+                _buildSummaryCard(allTransactions),
+                const SizedBox(height: 20),
+                _buildSearchAndFilters(allTransactions),
+                const SizedBox(height: 24),
+                Text(
+                  'Transactions (${transactions.length})',
+                  style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 const SizedBox(height: 14),
-                if (transactions.isEmpty)
+                if (allTransactions.isEmpty)
                   Container(
                     padding: const EdgeInsets.all(30),
                     decoration: BoxDecoration(
@@ -371,6 +606,16 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
                           style: TextStyle(color: Colors.grey.shade600),
                         ),
                       ],
+                    ),
+                  )
+                else if (transactions.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.all(30),
+                    child: Center(
+                      child: Text(
+                        'No matching transactions found',
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   )
                 else
