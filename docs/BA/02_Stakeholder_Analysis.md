@@ -1,207 +1,128 @@
-# MoneyMate -- Stakeholder Analysis
+# MONEYMATE -- PHÂN TÍCH BÊN LIÊN QUAN
 
-**Version:** 2.0\
-**Status:** Draft -- BA Portfolio Project\
-**Approach:** Retrospective stakeholder mapping\
-**Baseline date:** 01/12/2026
+**Phiên bản:** 2.0\
+**Trạng thái:** Bản nháp -- BA Portfolio\
+**Cơ sở:** Phân tích ngược từ mã nguồn
 
-> This is a simulated stakeholder analysis for an individual portfolio
-> project. No external stakeholder interviews, surveys, workshops, or
-> formal approvals are claimed. Roles other than the project author are
-> perspectives used for analysis, not confirmed separate team members.
+> Đây là dự án portfolio do một cá nhân thực hiện. Các vai trò BA,
+> Developer và Tester được mô phỏng để trình bày góc nhìn dự án; không
+> hàm ý có một nhóm dự án thực tế hoặc đã tiến hành phỏng vấn/xác nhận
+> yêu cầu.
 
-## 1. Purpose
+## 1. Mục đích
 
-Identify stakeholder perspectives relevant to MoneyMate, understand
-their likely interests, and document a reasonable communication and
-validation approach for future development.
+Xác định các bên liên quan, nhu cầu và mức độ ảnh hưởng nhằm làm rõ góc
+nhìn nghiệp vụ của MoneyMate.
 
-## 2. Stakeholder Register
-
-  ----------------------------------------------------------------------------------
-  ID          Stakeholder / Reality in     Main interest     Influence   Interest
-              perspective   this portfolio                               
-  ----------- ------------- -------------- ----------------- ----------- -----------
-  SH-01       Project       Actual project Project scope,    High        High
-              Author /      author         learning                      
-              Product Owner                outcomes,                     
-              perspective                  portfolio quality             
-
-  SH-02       Business      Performed by   Clear             High        High
-              Analyst       project author requirements,                 
-              perspective                  rules,                        
-                                           traceability and              
-                                           documentation                 
-
-  SH-03       Developer     Performed by   Feasible          High        High
-              perspective   project author implementation,               
-                                           maintainable                  
-                                           code, integration             
-
-  SH-04       Tester        Intended       Testability,      Medium      High
-              perspective   portfolio      defect                        
-                            role; testing  identification,               
-                            artifacts not  expected behavior             
-                            yet evidenced                                
-                            by this source                               
-                            audit                                        
-
-  SH-05       Target End    Hypothetical   Simple entry,     Medium      High
-              User          user; no       accurate totals,              
-                            validated      privacy,                      
-                            participant    understandable                
-                                           budget status                 
-
-  SH-06       Firebase /    External       Correct           Medium      Medium
-              platform      technical      configuration,                
-              services      dependency     service                       
-                                           availability,                 
-                                           access control                
-  ----------------------------------------------------------------------------------
-
-## 3. Stakeholder Needs and Expectations
-
-### SH-01 -- Project Author / Product Owner Perspective
-
--   Maintain a clear and achievable portfolio scope.
--   Demonstrate end-to-end product thinking.
--   Keep project documentation aligned with the app.
--   Identify risks and prioritize future improvements.
-
-### SH-02 -- Business Analyst Perspective
-
--   Describe current behavior accurately.
--   Separate implemented behavior from assumptions and proposed
-    requirements.
--   Define business rules and acceptance criteria.
--   Maintain requirement traceability.
-
-### SH-03 -- Developer Perspective
-
--   Receive unambiguous functional requirements.
--   Understand data fields, validation and navigation.
--   Avoid undocumented behavior and inconsistent calculations.
--   Keep Firebase dependencies and data access understandable.
-
-### SH-04 -- Tester Perspective
-
--   Have testable preconditions, steps and expected results.
--   Cover positive, negative, boundary, empty and error cases.
--   Verify calculations, user data separation and CRUD operations.
--   Record defects and retest fixes.
-
-### SH-05 -- Target End User (Hypothesis)
-
--   Enter transactions with minimal effort.
--   Understand income, expenses, wallet balances and budgets.
--   Find previous transactions.
--   Receive useful budget warnings without confusing or duplicate
-    alerts.
--   Trust that financial data is private.
-
-### SH-06 -- Firebase / Platform Dependency
-
--   Correct client configuration.
--   Valid authentication and database requests.
--   Appropriate deployed security rules.
--   Connectivity and service availability.
-
-## 4. Power--Interest Assessment
+## 2. Danh sách bên liên quan
 
   -----------------------------------------------------------------------
-  Group                   Stakeholders            Engagement approach
+  Mã                Bên liên quan /   Tính chất         Nhu cầu / mối
+                    vai trò                             quan tâm
+  ----------------- ----------------- ----------------- -----------------
+  ST-01             Chủ dự án / người Vai trò thực tế   Hoàn thành ứng
+                    thực hiện         trong portfolio   dụng, mô tả đúng
+                                                        phạm vi và tạo
+                                                        sản phẩm minh
+                                                        chứng năng lực
+
+  ST-02             Người dùng cá     Nhóm người dùng   Ghi nhận thu chi
+                    nhân mục tiêu     giả định          dễ dàng, xem số
+                                                        dư, phân loại và
+                                                        kiểm soát ngân
+                                                        sách
+
+  ST-03             BA                Vai trò mô phỏng  Làm rõ phạm vi,
+                                      do người thực     yêu cầu, quy tắc
+                                      hiện đảm nhiệm    nghiệp vụ và truy
+                                                        vết
+
+  ST-04             Developer         Vai trò mô phỏng  Yêu cầu rõ ràng,
+                                      do người thực     dữ liệu nhất
+                                      hiện đảm nhiệm    quán, xử lý lỗi
+                                                        và luồng nghiệp
+                                                        vụ khả thi
+
+  ST-05             Tester            Vai trò mô phỏng  Yêu cầu có thể
+                                      do người thực     kiểm thử, điều
+                                      hiện đảm nhiệm    kiện đầu vào/đầu
+                                                        ra và các trường
+                                                        hợp ngoại lệ
+  -----------------------------------------------------------------------
+
+## 3. Nhu cầu người dùng mục tiêu
+
+Các nhu cầu dưới đây là giả định từ chức năng đã xây dựng, chưa được xác
+nhận qua phỏng vấn: - Tạo và quản lý giao dịch thu/chi. - Liên kết giao
+dịch với ví và danh mục. - Theo dõi số dư ví. - Thiết lập ngân sách theo
+danh mục/tháng. - Nhận cảnh báo khi gần hoặc vượt hạn mức. - Xem thống
+kê theo tháng. - Bảo vệ dữ liệu cá nhân theo tài khoản.
+
+## 4. Ma trận ảnh hưởng và quan tâm
+
+  -----------------------------------------------------------------------
+  Bên liên quan     Mức ảnh hưởng     Mức quan tâm      Cách tiếp cận đề
+                                                        xuất
+  ----------------- ----------------- ----------------- -----------------
+  Chủ dự án         Cao               Cao               Theo dõi tiến độ,
+                                                        phạm vi, chất
+                                                        lượng và quyết
+                                                        định ưu tiên
+
+  Người dùng mục    Cao               Cao               Đề xuất phỏng
+  tiêu                                                  vấn/khảo sát và
+                                                        kiểm thử khả dụng
+                                                        nếu có người dùng
+                                                        thực
+
+  BA (mô phỏng)     Cao               Cao               Duy trì tài liệu,
+                                                        quy tắc nghiệp vụ
+                                                        và truy vết
+
+  Developer (mô     Cao               Cao               Đối chiếu yêu cầu
+  phỏng)                                                với kiến trúc và
+                                                        mã nguồn
+
+  Tester (mô phỏng) Trung bình/Cao    Cao               Xây dựng test
+                                                        scenario, test
+                                                        case và ghi nhận
+                                                        lỗi
+  -----------------------------------------------------------------------
+
+## 5. Kế hoạch giao tiếp đề xuất
+
+  -----------------------------------------------------------------------
+  Hoạt động               Mục đích                Tần suất / thời điểm
   ----------------------- ----------------------- -----------------------
-  Manage closely          Project Author / PO,    Review scope, code,
-                          BA, Developer           requirements and risks
-                          perspectives            continuously
+  Rà soát yêu cầu         Xác nhận phạm vi và quy Trước khi triển khai
+                          tắc                     từng phân hệ
 
-  Keep satisfied          Platform / Firebase     Maintain configuration,
-                          dependency              monitor integration
-                                                  errors and verify
-                                                  access rules
+  Rà soát tài liệu        Kiểm tra tính nhất quán Sau mỗi lần cập nhật
+                          giữa Overview, BRD, FRD lớn
 
-  Keep informed           Tester perspective,     Provide clear
-                          target end user         requirements, test
-                                                  evidence and feedback
-                                                  channels
+  Kiểm thử chức năng      Đối chiếu chức năng với Sau khi hoàn thành phân
+                          yêu cầu                 hệ
 
-  Monitor                 No confirmed            Reassess if real users
-                          low-interest external   or collaborators join
-                          stakeholder             
+  Thu thập phản hồi       Kiểm chứng giả định     Đề xuất thực hiện khi
+                          người dùng              có người dùng thử
+
+  Tổng kết lỗi            Theo dõi lỗi và mức độ  Trong giai đoạn kiểm
+                          ảnh hưởng               thử
   -----------------------------------------------------------------------
 
-This matrix is an initial portfolio assessment and should be updated
-when real stakeholders are identified.
+## 6. Giả định và điểm cần xác minh
 
-## 5. Communication and Validation Plan (Proposed)
+-   Người dùng mục tiêu được xác định theo giả định, chưa có persona
+    được nghiên cứu thực tế.
+-   Chưa có bằng chứng về phỏng vấn, khảo sát hoặc sign-off.
+-   Các ưu tiên yêu cầu trong bộ tài liệu là ưu tiên đề xuất cho
+    portfolio.
+-   Nếu triển khai sản phẩm thực tế, cần xác minh nhu cầu, khả năng sử
+    dụng, bảo mật và quy trình xử lý dữ liệu với người dùng/stakeholder
+    phù hợp.
 
-  ------------------------------------------------------------------------------------
-  Activity       Participants   Purpose        Timing                  Evidence to
-                                                                       retain
-  -------------- -------------- -------------- ----------------------- ---------------
-  Scope review   Author / PO    Confirm        At milestone            Scope decision
-                 perspective    feature                                log
-                                boundaries                             
+## 7. Kết luận
 
-  Requirement    BA + Developer Check clarity  Before                  Requirement
-  review         perspectives   and            implementation/change   review notes
-                                feasibility                            
-
-  Test case      Tester +       Ensure         Before test execution   Test cases and
-  review         Developer      requirements                           review comments
-                 perspectives   are testable                           
-
-  Usability      Target users,  Validate ease  After a usable build    Consent-based
-  feedback       if recruited   of entry and                           feedback
-                                navigation                             summary
-
-  Security       Developer /    Verify         Before real personal    Rules review
-  review         Firebase owner deployed       data use                evidence
-                                Firestore                              
-                                rules                                  
-
-  Release        PO + Tester    Review defects Before portfolio        Release
-  readiness      perspectives   and acceptance release                 checklist
-                                status                                 
-  ------------------------------------------------------------------------------------
-
-No activity in this table should be marked completed unless evidence is
-actually collected.
-
-## 6. Stakeholder Risks
-
-  -----------------------------------------------------------------------
-  ID                      Risk                    Mitigation
-  ----------------------- ----------------------- -----------------------
-  SR-01                   Target user needs are   Conduct short user
-                          assumed rather than     interviews or usability
-                          validated               sessions in a future
-                                                  iteration
-
-  SR-02                   Solo project may lack   Ask a peer/mentor to
-                          independent review      review requirements and
-                                                  test cases
-
-  SR-03                   BA, developer and       Use explicit acceptance
-                          tester perspectives may criteria and
-                          share the same bias     evidence-based test
-                                                  results
-
-  SR-04                   Financial data is       Verify Firebase Console
-                          sensitive and security  rules and test
-                          rules are unverified    cross-user access
-                                                  denial before using
-                                                  real data
-
-  SR-05                   Documentation may       Use the labels
-                          overstate implemented   Implemented, Inferred,
-                          behavior                Proposed and Unverified
-                                                  throughout
-  -----------------------------------------------------------------------
-
-## 7. Conclusion
-
-MoneyMate is currently an individual portfolio project. The project
-author performs multiple simulated roles. The target end user remains a
-hypothesis until actual feedback is gathered. This analysis provides a
-practical stakeholder plan without claiming external validation.
+Phân tích stakeholder trong tài liệu này là bản mô phỏng có ghi rõ giới
+hạn. Tài liệu giúp xác định góc nhìn cần cân nhắc và các hoạt động xác
+minh tiếp theo, không thay thế stakeholder engagement thực tế.

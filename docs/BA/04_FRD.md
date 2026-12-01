@@ -1,513 +1,432 @@
-# MoneyMate -- Functional Requirements Document (FRD)
+# MONEYMATE -- TÀI LIỆU YÊU CẦU CHỨC NĂNG (FRD)
 
-**Version:** 2.0\
-**Status:** Draft -- Retrospective / Reverse-engineered Portfolio
-Project\
-**Baseline date:** 01/12/2026
+**Phiên bản:** 2.0\
+**Trạng thái:** Bản nháp -- BA Portfolio\
+**Ngày cập nhật:** 01/12/2026\
+**Cơ sở:** Kiểm tra mã nguồn Flutter, model và service
 
-> This FRD documents behavior observed in the inspected Flutter source
-> code. It is not a record of formal requirement elicitation,
-> stakeholder approval, or completed UAT. Any proposed improvements are
-> labeled as open issues rather than current functionality.
+> Đây là tài liệu mô tả ngược chức năng đã triển khai. Không khẳng định
+> đã có stakeholder sign-off, UAT hoặc kiểm thử đầy đủ.
 
-## 1. Purpose and System Overview
+## 1. Mục đích và phạm vi
 
-MoneyMate is a Flutter mobile application for manual personal income and
-expense tracking. Firebase Authentication manages user authentication.
-Client services read and write user records under `users/{uid}/...` in
-Cloud Firestore.
+FRD mô tả hành vi chức năng, dữ liệu đầu vào, kiểm tra, kết quả và giới
+hạn của MoneyMate. Các chức năng được nhóm theo phân hệ.
 
-### 1.1 Actors
+## 2. Tác nhân
 
--   **Guest:** unauthenticated user who can access authentication
-    screens.
--   **Registered User:** authenticated user who can access MoneyMate
-    modules.
--   **Project Author / BA / Developer / Tester perspectives:** portfolio
-    roles, not application actors.
+-   **Khách (Guest):** Người chưa đăng nhập; có thể vào các màn hình xác
+    thực.
+-   **Người dùng đã đăng nhập:** Có thể truy cập các chức năng tài chính
+    và hồ sơ.
+-   **Firebase Authentication / Cloud Firestore:** Dịch vụ bên ngoài
+    phục vụ xác thực và dữ liệu.
 
-### 1.2 Main Modules
+## 3. Yêu cầu chức năng
 
-Authentication, Dashboard, Transactions, Wallets, Categories, Budgets,
-Statistics, Notifications and Profile.
-
-## 2. Authentication
-
-### FR-AUTH-01 -- Register
-
-**Actor:** Guest\
-**Inputs:** display name, email, password, confirm password\
-**Validation observed:** - Name is required. - Email is required and
-must match the app's basic email pattern. - Password must contain at
-least 6 characters. - Confirm password is required and must match
-password. **Main flow:** Guest opens Register, enters fields, submits;
-app creates Firebase Auth account, sets display name and reloads user;
-success feedback is shown.\
-**Alternate/error flow:** Duplicate email, invalid email, weak password
-and network errors are mapped to user-facing messages.\
-**Postcondition:** Firebase Auth account exists if creation succeeds. No
-Firestore profile document creation was observed in the inspected flow.
-
-### FR-AUTH-02 -- Login
-
-**Inputs:** email, password\
-**Validation:** required email/password; email checked by basic
-pattern.\
-**Main flow:** submit credentials; Firebase sign-in; auth state listener
-routes to Dashboard.\
-**Error handling:** user-not-found, wrong-password, invalid-credential,
-invalid-email, disabled account, too-many-requests and network error are
-handled with messages.\
-**Note:** login form does not enforce a minimum password length.
-
-### FR-AUTH-03 -- Forgot Password
-
-**Input:** email\
-**Validation:** required and basic email pattern.\
-**Main flow:** request Firebase password-reset email; app displays a
-generic message that does not confirm whether the email exists; screen
-returns/pops.\
-**Error handling:** network-specific and general error messages.
-
-### FR-AUTH-04 -- Logout
-
-**Main flow:** user selects logout and confirms where confirmation is
-provided; app calls Firebase signOut; AuthWrapper observes
-unauthenticated state and routes to Login.
-
-## 3. Dashboard
-
-### FR-DASH-01 -- View Dashboard
-
-**Data displayed:** - Total income from all income transactions. - Total
-expense from expense transactions. - Net balance = income − expense. -
-Latest three transactions from the date-descending transaction stream. -
-Quick actions: Add Income, Add Expense, Statistics. - Unread
-notification count; display capped at `99+`.
-
-**Navigation:** bottom navigation provides Home, Transactions,
-Categories, Wallets, Budgets and Statistics. Notifications and Profile
-are accessed through AppBar actions on the home screen.
-
-**States:** loading, error, and no recent transactions are handled.
-
-**Calculation note:** dashboard net balance excludes wallet initial
-balances; it is not the same calculation as total wallet balance.
-
-## 4. Transaction Management
-
-### FR-TRANS-01 -- Create Transaction
-
-**Inputs:** type, title, amount, category, wallet, date, optional note.\
-**Defaults:** type is expense unless supplied by quick action; date
-defaults to current date.\
-**Validation:** - Title must not be empty after trimming. - Amount must
-parse and be greater than zero. - Type must be income or expense. -
-Category list is filtered by selected type; category is required. -
-Wallet is required; if no wallet/category exists, user is prompted to
-create one. - Date picker range: 2000 through 2100. **Main flow:** user
-enters fields and saves; service validates and writes transaction;
-success snackbar and screen pop.\
-**Error flow:** validation/service error shown to user; form remains
-available.
-
-### FR-TRANS-02 -- View Transactions
-
-Displays transactions ordered by transaction date descending. Includes
-loading, error, empty and no-match states.
-
-### FR-TRANS-03 -- Edit Transaction
-
-Existing values are populated in the form. User may edit transaction
-fields and save. Service validates and updates the document.
-
-**Observed technical behavior:** transaction serialization sets
-`createdAt` to a server timestamp on update; this may overwrite the
-original creation timestamp.
-
-### FR-TRANS-04 -- Delete Transaction
-
-User selects delete and confirms. Service deletes the selected
-transaction by ID. Success/error feedback is shown.
-
-### FR-TRANS-05 -- Search Transactions
-
-Search is case-insensitive and checks title, note and category. Search
-is applied on Search button or keyboard submit, not on every keystroke.
-
-### FR-TRANS-06 -- Filter Transactions
-
-Filters include: - Type: All / Income / Expense. - Category: All or a
-category present in transaction data. - Date range: selected start and
-end dates; end date is inclusive through end-of-day.
-
-Filters are combined with AND logic.
-
-### FR-TRANS-07 -- Clear Filters
-
-Clear action resets search query, type, category and date range.
-
-### FR-TRANS-08 -- Transaction Summary
-
-Income and expense summary totals on the Transactions screen are
-calculated from all transactions, not only the filtered result set.
-
-### FR-TRANS-09 -- Transaction Validation and States
-
-The screen/service provide validation, loading and error feedback.
-Amount must be greater than zero; title must be non-empty; type must be
-income/expense.
-
-## 5. Wallet Management
-
-### FR-WALLET-01 -- View Wallets
-
-Wallet list is ordered by name. Screen displays wallet count and total
-wallet balance.
-
-### FR-WALLET-02 -- Create Wallet
-
-**Inputs:** name, initial balance, type, color (preset).\
-**Validation:** name non-empty; initial balance \>= 0; type one of
-`cash`, `bank`, `e_wallet`, `other`; name unique case-insensitively
-within user wallets.\
-The UI uses a default wallet icon; icon selection is not exposed.
-
-### FR-WALLET-03 -- Edit Wallet
-
-User can edit name, type, initial balance and preset color. Same
-validation and duplicate-name check apply, excluding the current wallet.
-
-### FR-WALLET-04 -- Delete Wallet
-
-UI asks for confirmation. If any transaction references the wallet ID,
-deletion is blocked and user is asked to move/delete linked transactions
-first. Otherwise wallet is deleted.
-
-### FR-WALLET-05 -- Calculate Wallet Balance
-
-For each wallet:
-
-`Wallet balance = initial balance + linked income − linked expenses`
-
-Transactions are linked through `walletId`. Total wallet balance is the
-sum of calculated wallet balances. Negative wallet balance is displayed
-in red.
-
-**Note:** the UI protects deletion, but the service method itself does
-not enforce linked-transaction protection.
-
-## 6. Category Management
-
-### FR-CAT-01 -- View and Filter Categories
-
-Categories are sorted by name and separated into Income and Expense
-tabs.
-
-### FR-CAT-02 -- Create Category
-
-**Inputs:** name and selected type (income/expense).\
-**Validation:** name required, maximum 30 characters in the UI;
-duplicate names are checked case-insensitively within the same type.\
-Icon and color use defaults; user does not choose them in the current
-screen.
-
-### FR-CAT-03 -- Edit Category
-
-User may edit category name. Type remains unchanged. Duplicate check
-excludes the current category.
-
-### FR-CAT-04 -- Delete Category
-
-Confirmation is shown, then category is deleted.
-
-**Observed limitation:** screen/service do not check or migrate
-transactions and budgets referencing the category name. Deleting or
-renaming a category may leave historical records or budget matching
-inconsistent.
-
-## 7. Budget Management
-
-### FR-BUD-01 -- View Budgets
-
-Budget list shows category, month, spent amount, limit, progress and
-remaining/exceeded amount. Budget data is ordered by month descending
-then category ascending.
-
-### FR-BUD-02 -- Create Budget
-
-**Inputs:** expense category, limit amount, month.\
-**Defaults:** current month (`YYYY-MM`).\
-**Validation:** expense category must exist; limit \> 0; month must
-match `YYYY-MM`; duplicate category/month is checked.\
-Month picker range: 2020--2100.
-
-### FR-BUD-03 -- Edit Budget
-
-User can update category, limit and month. Same validation applies;
-duplicate check excludes current budget.
-
-### FR-BUD-04 -- Delete Budget
-
-Confirmation is shown, then budget is deleted.
-
-### FR-BUD-05 -- Calculate Budget Spending
-
-Spent amount is the sum of expense transactions where: - transaction
-category name equals budget category name; and - transaction date
-year/month equals budget month.
-
-`Remaining = limit − spent`\
-`Progress = spent / limit`, clamped to 0--100% for progress bar.
-
-When spent exceeds limit, exceeded amount is shown in red.
-
-### FR-BUD-06 -- Generate Budget Notifications
-
-When the budget screen checks updated budget/transaction data: - At 80%
-or more, create a warning notification. - At 100% or more, create a
-danger notification. - Fixed notification IDs are used to avoid creating
-the same threshold notification repeatedly.
-
-**Limitations observed:** - Alert checking is driven by the budget
-screen/data changes, not a background job. - Existing fixed-ID
-notifications are not recreated if spending falls below and later
-crosses the threshold again. - Notification screen treats `exceeded` as
-red but budget uses `danger`; this causes inconsistent severity
-display. - The notification-check signature does not include category
-name or month.
-
-## 8. Statistics
-
-### FR-STAT-01 -- Select Month
-
-Defaults to current month. Previous/next month arrows change the
-selected month without a fixed limit.
-
-### FR-STAT-02 -- Monthly Summary
-
-Displays total income, total expense and net amount for transactions in
-selected month.
-
-`Net = income − expense`
-
-### FR-STAT-03 -- Expense by Category
-
-Expense transactions are grouped by category name and sorted from
-highest to lowest amount. Each category displays amount and percentage
-of total expense.
-
-`Category share = category expense / total expense`
-
-### FR-STAT-04 -- Income/Expense Comparison
-
-Displays two progress bars comparing income and expense relative to the
-larger of the two values for the selected month.
-
-**Not implemented in inspected screen:** wallet filter, arbitrary date
-range, previous-month comparison, export, forecasting.
-
-## 9. Notifications
-
-### FR-NOTI-01 -- View Notifications
-
-Displays notifications ordered by creation time descending. Shows title,
-message, date/time and read/unread styling. If createdAt is null,
-displays "Vừa xong".
-
-### FR-NOTI-02 -- Mark One as Read
-
-Tapping an unread notification updates its `isRead` state. Already-read
-notifications are not updated.
-
-### FR-NOTI-03 -- Mark All as Read
-
-"Đọc tất cả" updates all unread notifications. Success/error feedback is
-shown.
-
-### FR-NOTI-04 -- Delete Notification
-
-Swipe left deletes the notification. No confirmation dialog is shown
-before deletion.
-
-### FR-NOTI-05 -- Unread Count
-
-Notification service provides an unread count stream used by the
-dashboard badge.
-
-Notifications are stored in-app; OS push notifications were not
-observed.
-
-## 10. Profile
-
-### FR-PRO-01 -- View Profile
-
-Displays Firebase Auth display name and email, with fallback text if
-missing.
-
-### FR-PRO-02 -- Edit Display Name
-
-Name is trimmed, required and limited to 40 characters. Update uses
-Firebase Auth `updateDisplayName` and reloads the user.
-
-### FR-PRO-03 -- Request Password Reset
-
-Sends password reset email to the current user's email. Handles missing
-email, network and general errors.
-
-### FR-PRO-04 -- Logout
-
-Confirmation is shown, then Firebase signOut; auth-state routing returns
-user to Login.
-
-### FR-PRO-05 -- About MoneyMate
-
-Displays static app information.
-
-**Not observed:** change email, delete account, avatar upload or email
-verification flow.
-
-## 11. Data Dictionary (High-Level)
+### 3.1. Xác thực
 
   -----------------------------------------------------------------------
-  Entity                              Fields observed
+  Mã                      Chức năng               Mô tả / kiểm tra
+  ----------------------- ----------------------- -----------------------
+  FR-AUTH-01              Đăng ký                 Nhập tên, email, mật
+                                                  khẩu, xác nhận mật
+                                                  khẩu. Tên không rỗng;
+                                                  email theo biểu thức
+                                                  kiểm tra định dạng; mật
+                                                  khẩu tối thiểu 6 ký tự;
+                                                  xác nhận phải trùng.
+                                                  Tạo tài khoản Firebase
+                                                  Auth và cập nhật
+                                                  display name.
+
+  FR-AUTH-02              Đăng nhập               Email và mật khẩu bắt
+                                                  buộc; kiểm tra định
+                                                  dạng email; đăng nhập
+                                                  Firebase Auth. Hiển thị
+                                                  thông báo lỗi theo lỗi
+                                                  xác thực phổ biến.
+
+  FR-AUTH-03              Đặt lại mật khẩu        Nhập email hợp lệ; gửi
+                                                  email đặt lại mật khẩu.
+                                                  Thông báo thành công có
+                                                  nội dung chung để không
+                                                  tiết lộ email có tài
+                                                  khoản hay không.
+
+  FR-AUTH-04              Đăng xuất               Yêu cầu xác nhận ở màn
+                                                  hình hồ sơ; sign out
+                                                  Firebase. AuthWrapper
+                                                  chuyển về màn hình đăng
+                                                  nhập khi trạng thái xác
+                                                  thực thay đổi.
+  -----------------------------------------------------------------------
+
+### 3.2. Dashboard
+
+  -----------------------------------------------------------------------
+  Mã                      Chức năng               Mô tả
+  ----------------------- ----------------------- -----------------------
+  FR-DASH-01              Tổng quan               Hiển thị tổng thu, tổng
+                                                  chi, số dư thu chi (thu
+                                                  − chi), tối đa 3 giao
+                                                  dịch gần đây, lời chào
+                                                  theo display name và
+                                                  các thao tác nhanh thêm
+                                                  thu/chi, mở thống kê.
+                                                  Hiển thị số thông báo
+                                                  chưa đọc; số lớn có thể
+                                                  hiện `99+`.
+
+  -----------------------------------------------------------------------
+
+**Lưu ý:** Số dư trên Dashboard không bao gồm số dư ban đầu của ví.
+
+### 3.3. Giao dịch
+
+  -----------------------------------------------------------------------
+  Mã                      Chức năng               Mô tả / kiểm tra
+  ----------------------- ----------------------- -----------------------
+  FR-TRANS-01             Thêm giao dịch          Nhập loại thu/chi, tiêu
+                                                  đề, số tiền, danh mục,
+                                                  ví, ngày và ghi chú tùy
+                                                  chọn. Tiêu đề không
+                                                  rỗng; số tiền \> 0;
+                                                  phải chọn danh mục và
+                                                  ví.
+
+  FR-TRANS-02             Xem danh sách           Hiển thị giao dịch theo
+                                                  ngày giảm dần; có
+                                                  loading, lỗi và trạng
+                                                  thái chưa có dữ liệu.
+
+  FR-TRANS-03             Chỉnh sửa               Mở form với dữ liệu
+                                                  hiện tại; cập nhật các
+                                                  trường; áp dụng kiểm
+                                                  tra tương tự thêm mới.
+
+  FR-TRANS-04             Xóa                     Yêu cầu xác nhận trước
+                                                  khi xóa giao dịch; hiển
+                                                  thị kết quả thành
+                                                  công/lỗi.
+
+  FR-TRANS-05             Tìm kiếm                Tìm theo tiêu đề, ghi
+                                                  chú hoặc tên danh mục;
+                                                  không phân biệt
+                                                  hoa/thường; thực hiện
+                                                  khi nhấn Search hoặc
+                                                  submit bàn phím.
+
+  FR-TRANS-06             Lọc                     Lọc theo loại, danh mục
+                                                  và khoảng ngày; các
+                                                  điều kiện được kết hợp
+                                                  đồng thời.
+
+  FR-TRANS-07             Xóa bộ lọc              Đặt lại từ khóa, loại,
+                                                  danh mục và khoảng ngày
+                                                  về mặc định.
+
+  FR-TRANS-08             Tổng hợp                Hiển thị tổng thu và
+                                                  tổng chi của toàn bộ
+                                                  giao dịch, không phụ
+                                                  thuộc danh sách đang
+                                                  lọc.
+
+  FR-TRANS-09             Trạng thái              Hiển thị số kết quả,
+                                                  trạng thái không có
+                                                  giao dịch và không có
+                                                  kết quả phù hợp.
+  -----------------------------------------------------------------------
+
+**Kiểm tra bổ sung:** Loại giao dịch chỉ là `income` hoặc `expense`;
+ngày chọn trong khoảng năm 2000--2100. Khi đổi loại, danh mục được lọc
+theo loại tương ứng.
+
+### 3.4. Ví
+
+  -----------------------------------------------------------------------
+  Mã                      Chức năng               Mô tả / kiểm tra
+  ----------------------- ----------------------- -----------------------
+  FR-WALLET-01            Xem ví                  Hiển thị danh sách ví,
+                                                  số lượng, tổng số dư và
+                                                  trạng thái
+                                                  rỗng/loading/error.
+
+  FR-WALLET-02            Thêm ví                 Tên bắt buộc; số dư ban
+                                                  đầu ≥ 0; loại ví thuộc
+                                                  cash, bank, e_wallet,
+                                                  other; tên không trùng
+                                                  (không phân biệt
+                                                  hoa/thường).
+
+  FR-WALLET-03            Sửa ví                  Cho phép sửa tên, loại,
+                                                  số dư ban đầu và màu;
+                                                  áp dụng kiểm tra thêm
+                                                  ví.
+
+  FR-WALLET-04            Xóa ví                  Màn hình chặn xóa nếu
+                                                  còn giao dịch liên kết;
+                                                  nếu không có thì cho
+                                                  xóa sau xác nhận.
+
+  FR-WALLET-05            Tính số dư              Số dư ví = số dư ban
+                                                  đầu + tổng thu liên kết
+                                                  − tổng chi liên kết.
+                                                  Giao dịch liên kết qua
+                                                  walletId.
+  -----------------------------------------------------------------------
+
+Giao diện hiện dùng biểu tượng ví mặc định; model có trường icon nhưng
+không thấy thao tác chọn icon trong form.
+
+### 3.5. Danh mục
+
+  -----------------------------------------------------------------------
+  Mã                      Chức năng               Mô tả / kiểm tra
+  ----------------------- ----------------------- -----------------------
+  FR-CAT-01               Xem và lọc              Hiển thị danh mục theo
+                                                  tab thu nhập/chi tiêu;
+                                                  danh sách sắp xếp theo
+                                                  tên.
+
+  FR-CAT-02               Thêm                    Tên không rỗng, tối đa
+                                                  30 ký tự tại giao diện;
+                                                  loại là income hoặc
+                                                  expense; không trùng
+                                                  tên trong cùng loại
+                                                  (không phân biệt
+                                                  hoa/thường).
+
+  FR-CAT-03               Sửa                     Cho phép sửa tên; giữ
+                                                  nguyên loại danh mục;
+                                                  kiểm tra trùng tên cùng
+                                                  loại.
+
+  FR-CAT-04               Xóa                     Yêu cầu xác nhận rồi
+                                                  xóa. Hiện chưa kiểm tra
+                                                  danh mục có đang được
+                                                  giao dịch/ngân sách
+                                                  tham chiếu hay không.
+  -----------------------------------------------------------------------
+
+Giao diện hiện chưa cho chọn icon/màu danh mục dù model lưu các trường
+này.
+
+### 3.6. Ngân sách
+
+  -----------------------------------------------------------------------
+  Mã                      Chức năng               Mô tả / kiểm tra
+  ----------------------- ----------------------- -----------------------
+  FR-BUD-01               Xem ngân sách           Hiển thị danh sách ngân
+                                                  sách theo tháng/danh
+                                                  mục; có trạng thái
+                                                  rỗng/loading/error.
+
+  FR-BUD-02               Tạo ngân sách           Chọn danh mục chi tiêu,
+                                                  hạn mức \> 0, tháng áp
+                                                  dụng; mặc định tháng
+                                                  hiện tại.
+
+  FR-BUD-03               Sửa ngân sách           Cho phép thay danh mục,
+                                                  hạn mức và tháng; kiểm
+                                                  tra dữ liệu hợp lệ.
+
+  FR-BUD-04               Xóa ngân sách           Yêu cầu xác nhận rồi
+                                                  xóa.
+
+  FR-BUD-05               Tính mức sử dụng        Cộng giao dịch expense
+                                                  có cùng tên danh mục và
+                                                  tháng `YYYY-MM`; còn
+                                                  lại = hạn mức − đã chi;
+                                                  thanh tiến độ giới hạn
+                                                  hiển thị 0--100%.
+
+  FR-BUD-06               Cảnh báo                Từ 80% tạo cảnh báo
+                                                  `warning`; từ 100% tạo
+                                                  thông báo `danger`.
+                                                  Dùng ID cố định để
+                                                  tránh tạo lặp. Việc
+                                                  kiểm tra diễn ra khi
+                                                  màn hình ngân sách nhận
+                                                  dữ liệu, không chạy
+                                                  nền.
+  -----------------------------------------------------------------------
+
+**Quy tắc:** Hạn mức \> 0; tháng theo định dạng `YYYY-MM`; chỉ chọn danh
+mục chi tiêu; kiểm tra trùng danh mục + tháng ở phía client/service.
+
+### 3.7. Thống kê
+
+  -----------------------------------------------------------------------
+  Mã                      Chức năng               Mô tả
+  ----------------------- ----------------------- -----------------------
+  FR-STAT-01              Chọn tháng              Mặc định tháng hiện
+                                                  tại; chuyển tháng
+                                                  trước/sau bằng mũi tên.
+
+  FR-STAT-02              Tổng thu/chi/ròng       Tính từ giao dịch thuộc
+                                                  tháng được chọn; thu
+                                                  chi ròng = thu − chi.
+
+  FR-STAT-03              Chi theo danh mục       Tổng hợp giao dịch chi
+                                                  theo danh mục, sắp xếp
+                                                  giảm dần; hiển thị số
+                                                  tiền và tỷ lệ trên tổng
+                                                  chi.
+
+  FR-STAT-04              So sánh thu chi         Hiển thị thanh thu và
+                                                  chi; giá trị lớn nhất
+                                                  trong hai loại được
+                                                  chuẩn hóa thành 100%.
+  -----------------------------------------------------------------------
+
+Chưa có lọc theo ví, chọn khoảng ngày tùy ý, so sánh tháng trước hoặc
+xuất báo cáo.
+
+### 3.8. Thông báo
+
+  -----------------------------------------------------------------------
+  Mã                      Chức năng               Mô tả
+  ----------------------- ----------------------- -----------------------
+  FR-NOTI-01              Xem thông báo           Hiển thị theo thời gian
+                                                  tạo giảm dần; trạng
+                                                  thái
+                                                  loading/error/empty.
+
+  FR-NOTI-02              Đánh dấu đã đọc         Nhấn thông báo chưa đọc
+                                                  sẽ cập nhật
+                                                  isRead=true.
+
+  FR-NOTI-03              Đọc tất cả              Cập nhật tất cả thông
+                                                  báo chưa đọc thành đã
+                                                  đọc.
+
+  FR-NOTI-04              Xóa                     Vuốt sang trái để xóa;
+                                                  không có xác nhận
+                                                  riêng.
+
+  FR-NOTI-05              Số chưa đọc             Dashboard hiển thị số
+                                                  thông báo chưa đọc; có
+                                                  thể rút gọn thành
+                                                  `99+`.
+  -----------------------------------------------------------------------
+
+Thông báo là thông báo trong ứng dụng, không phải push notification của
+Android/iOS.
+
+### 3.9. Hồ sơ
+
+  -----------------------------------------------------------------------
+  Mã                      Chức năng               Mô tả
+  ----------------------- ----------------------- -----------------------
+  FR-PRO-01               Xem hồ sơ               Hiển thị display name
+                                                  và email từ Firebase
+                                                  Auth; dùng giá trị thay
+                                                  thế nếu thiếu.
+
+  FR-PRO-02               Sửa tên                 Tên không rỗng, tối đa
+                                                  40 ký tự; cập nhật
+                                                  Firebase displayName.
+
+  FR-PRO-03               Đặt lại mật khẩu        Gửi email reset
+                                                  password tới email tài
+                                                  khoản hiện tại.
+
+  FR-PRO-04               Đăng xuất               Xác nhận trước khi sign
+                                                  out.
+
+  FR-PRO-05               Giới thiệu              Hiển thị thông tin tĩnh
+                                                  về MoneyMate.
+  -----------------------------------------------------------------------
+
+Chưa thấy chức năng đổi email, xóa tài khoản hoặc tải ảnh đại diện.
+
+## 4. Mô hình dữ liệu khái quát
+
+  -----------------------------------------------------------------------
+  Thực thể                            Thuộc tính chính
   ----------------------------------- -----------------------------------
-  Transaction                         id, title, amount, type, category,
+  Giao dịch                           id, title, amount, type, category,
                                       note, date, walletId, createdAt
 
-  Wallet                              id, name, type, initialBalance,
+  Ví                                  id, name, type, initialBalance,
                                       iconCodePoint, colorValue,
                                       createdAt
 
-  Category                            id, name, type, iconCodePoint,
+  Danh mục                            id, name, type, iconCodePoint,
                                       colorValue, createdAt
 
-  Budget                              id, category, limitAmount, month,
+  Ngân sách                           id, category, limitAmount, month,
                                       createdAt
 
-  Notification                        id, title, message, type, budgetId,
+  Thông báo                           id, title, message, type, budgetId,
                                       isRead, createdAt
   -----------------------------------------------------------------------
 
-Data is scoped in service code to the authenticated user's UID. Exact
-deployed security enforcement is unverified.
+Các service truy cập dữ liệu theo `users/{uid}/<collection>`. Cấu trúc
+này thể hiện cách truy vấn phía ứng dụng, không tự chứng minh Security
+Rules đã được cấu hình an toàn.
 
-## 12. Non-Functional Requirements / Quality Notes
+## 5. Yêu cầu phi chức năng
 
-The following are **proposed quality expectations**, not measured or
-formally approved requirements.
+Các yêu cầu dưới đây là mục tiêu đề xuất, chưa có số đo hiệu năng hoặc
+kiểm thử chứng minh:
 
-  -----------------------------------------------------------------------
-  ID                      Quality area            Expected behavior /
-                                                  verification needed
-  ----------------------- ----------------------- -----------------------
-  NFR-01                  Usability               Forms provide clear
-                                                  validation and feedback
+-   **NFR-01 -- Khả dụng:** Giao diện cần có trạng thái tải, lỗi và dữ
+    liệu rỗng phù hợp.
+-   **NFR-02 -- Tính dễ sử dụng:** Form cần hiển thị nhãn, kiểm tra đầu
+    vào và thông báo lỗi dễ hiểu.
+-   **NFR-03 -- Tính toàn vẹn dữ liệu:** Dữ liệu giao dịch, ví, danh mục
+    và ngân sách cần được liên kết nhất quán.
+-   **NFR-04 -- Bảo mật:** Cần xác minh Firestore Security Rules để giới
+    hạn dữ liệu theo UID; hiện chưa kiểm tra được rules triển khai.
+-   **NFR-05 -- Khả năng tương thích:** Ứng dụng được xây dựng bằng
+    Flutter; danh sách thiết bị/phiên bản hỗ trợ cần kiểm thử thực tế.
+-   **NFR-06 -- Khả năng bảo trì:** Mã nguồn phân chia model, service và
+    screen theo chức năng.
 
-  NFR-02                  Performance             Common screens should
-                                                  load within an
-                                                  acceptable time; no
-                                                  benchmark measured
+## 6. Trạng thái UI và xử lý lỗi
 
-  NFR-03                  Security                Verify deployed
-                                                  Firestore rules prevent
-                                                  cross-user access
+Các màn hình stream dữ liệu có xử lý loading/error và một số trạng thái
+rỗng. Các thao tác thêm/sửa/xóa thường hiển thị snackbar thành công hoặc
+lỗi. Đây là mô tả từ code, chưa phải kết quả kiểm thử end-to-end.
 
-  NFR-04                  Data integrity          Validate inputs and
-                                                  protect references
-                                                  between transactions,
-                                                  wallets and categories
+## 7. Vấn đề kỹ thuật cần theo dõi
 
-  NFR-05                  Compatibility           Verify on supported
-                                                  Android devices and
-                                                  screen sizes
+-   Cập nhật giao dịch gọi `toMap()` có thể ghi `createdAt` thành server
+    timestamp mới.
+-   Xóa danh mục chưa bảo vệ các giao dịch/ngân sách đang dùng tên danh
+    mục đó.
+-   Ngân sách dùng tên danh mục để đối chiếu, nên đổi tên có thể ảnh
+    hưởng phép tính.
+-   Kiểm tra trùng ngân sách không phải thao tác nguyên tử phía server.
+-   Budget tạo type `danger`, trong khi Notifications nhận diện
+    `exceeded` là loại đỏ; `danger` có thể hiển thị màu cảnh báo.
+-   Cảnh báo ngân sách có ID cố định; khi đã tạo, vượt ngưỡng lại sau đó
+    có thể không tạo thông báo mới.
+-   Widget test hiện chỉ kiểm tra `MoneyMateApp()` tạo được object; chưa
+    pump widget hoặc xác minh luồng UI.
+-   Firestore Security Rules triển khai chưa được xác minh.
 
-  NFR-06                  Maintainability         Keep
-                                                  model/service/screen
-                                                  responsibilities
-                                                  separated
+## 8. Truy vết
 
-  NFR-07                  Reliability             Handle Firebase/network
-                                                  errors without
-                                                  crashing; test coverage
-                                                  currently minimal
-  -----------------------------------------------------------------------
+  BRD     FRD
+  ------- -------------------------------------
+  BR-01   FR-AUTH-01..04
+  BR-02   FR-TRANS-01..09
+  BR-03   FR-WALLET-01..05
+  BR-04   FR-CAT-01..04
+  BR-05   FR-BUD-01..06
+  BR-06   FR-DASH-01
+  BR-07   FR-STAT-01..04
+  BR-08   FR-NOTI-01..05
+  BR-09   FR-PRO-01..05
+  BR-10   NFR-04 và OI-01; cần xác minh rules
 
-## 13. Security and Open Verification
+## 9. Giả định và giới hạn
 
-### SEC-01 -- User Data Isolation (Expected)
-
-A registered user must only read/write their own financial records.
-
-**Current evidence:** service paths include
-`users/{currentUser.uid}/...`.\
-**Not verified:** deployed Firestore Security Rules. No local
-`firestore.rules` file was found in the inspected project. Client-side
-UID paths alone do not enforce security.
-
-## 14. Requirement Traceability
-
-  BRD requirement   FRD coverage
-  ----------------- -------------------------------
-  BR-01             FR-AUTH-01..04
-  BR-02             FR-TRANS-01..09
-  BR-03             FR-WALLET-01..05
-  BR-04             FR-CAT-01..04
-  BR-05             FR-BUD-01..06
-  BR-06             FR-DASH-01
-  BR-07             FR-STAT-01..04
-  BR-08             FR-NOTI-01..05
-  BR-09             FR-PRO-01..05
-  BR-10             SEC-01 (pending verification)
-
-## 15. Test Coverage Evidence
-
-The inspected `test/widget_test.dart` contains a single widget test
-named "MoneyMate app can be created" and only checks that
-`const MoneyMateApp()` is not null. It does not call `pumpWidget` or
-verify screen rendering, navigation, form validation, or Firebase
-behavior.
-
-No broader automated test suite or completed UAT evidence was provided
-in this audit.
-
-## 16. Known Issues and Recommended Follow-Up
-
-  -----------------------------------------------------------------------
-  ID                      Issue                   Suggested follow-up
-  ----------------------- ----------------------- -----------------------
-  FR-ISS-01               Transaction update      Preserve original
-                          resets createdAt        createdAt; add
-                                                  updatedAt
-
-  FR-ISS-02               Category references use Use category ID or
-                          name and can become     define
-                          stale                   migration/deletion
-                                                  policy
-
-  FR-ISS-03               Budget duplicate        Add uniqueness
-                          validation is           enforcement strategy
-                          non-atomic              
-
-  FR-ISS-04               Budget alert trigger is Decide whether
-                          screen-driven           scheduled/background
-                                                  evaluation is needed
-
-  FR-ISS-05               Notification severity   Standardize `warning`,
-                          types inconsistent      `danger`/`exceeded`
-                                                  values
-
-  FR-ISS-06               Firestore rules         Review and test rules
-                          unverified              in Firebase Console
-
-  FR-ISS-07               Widget test is minimal  Add actual widget,
-                                                  service and calculation
-                                                  tests
-  -----------------------------------------------------------------------
-
-## 17. Conclusion
-
-This FRD captures the current MoneyMate functional baseline based on
-source inspection. It can be used as a foundation for a future test plan
-and BA portfolio case study, provided that implementation limitations
-and unverified security/acceptance items remain clearly disclosed.
+-   Người dùng tự nhập dữ liệu.
+-   Dữ liệu tính toán phụ thuộc tính chính xác của giao dịch.
+-   Chức năng cần kết nối Firebase khi truy cập dữ liệu.
+-   Các hành vi được mô tả dựa trên mã nguồn đã kiểm tra; chưa có bằng
+    chứng về UAT hoặc phê duyệt chính thức.
