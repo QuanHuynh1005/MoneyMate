@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+
 import 'screens/transactions/transactions_screen.dart';
 import 'models/transaction_model.dart';
 import 'services/transaction_service.dart';
@@ -11,6 +12,8 @@ import 'screens/wallets/wallets_screen.dart';
 import 'screens/budgets/budgets_screen.dart';
 import 'screens/statistics/statistics_screen.dart';
 import 'screens/profile/profile_screen.dart';
+import 'screens/notifications/notifications_screen.dart';
+import 'services/notification_service.dart';
 
 import 'firebase_options.dart';
 
@@ -54,7 +57,9 @@ class MoneyMateApp extends StatelessWidget {
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(color: Color(0xFFF0E3E8)),
+            borderSide: const BorderSide(
+              color: Color(0xFFF0E3E8),
+            ),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
@@ -135,13 +140,10 @@ class _LoginScreenState extends State<LoginScreen> {
         email: _emailController.text.trim(),
         password: _passwordController.text.trim(),
       );
-
     } on FirebaseAuthException catch (e) {
       _showError(_getAuthErrorMessage(e.code));
-
     } catch (e) {
       _showError('Đã xảy ra lỗi. Vui lòng thử lại.');
-
     } finally {
       if (mounted) {
         setState(() {
@@ -382,7 +384,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const Text("Don't have an account?"),
-
                       TextButton(
                         onPressed: _openRegister,
                         child: const Text(
@@ -463,9 +464,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
           backgroundColor: Colors.green,
         ),
       );
-
-      // AuthWrapper sẽ tự chuyển sang Dashboard.
-
     } on FirebaseAuthException catch (e) {
       String message;
 
@@ -491,10 +489,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       }
 
       _showError(message);
-
     } catch (e) {
       _showError('Đã xảy ra lỗi. Vui lòng thử lại.');
-
     } finally {
       if (mounted) {
         setState(() {
@@ -751,7 +747,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       );
 
       Navigator.pop(context);
-
     } on FirebaseAuthException catch (e) {
       String message = e.code == 'network-request-failed'
           ? 'Không có kết nối mạng.'
@@ -762,7 +757,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           SnackBar(content: Text(message)),
         );
       }
-
     } finally {
       if (mounted) {
         setState(() {
@@ -867,8 +861,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
 // ==================== DASHBOARD ====================
 
-
-
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({super.key});
 
@@ -876,13 +868,15 @@ class DashboardScreen extends StatefulWidget {
   State<DashboardScreen> createState() => _DashboardScreenState();
 }
 
-
 class _DashboardScreenState extends State<DashboardScreen> {
   int _selectedIndex = 0;
 
   final TransactionService _service = TransactionService();
+  final NotificationService _notificationService =
+      NotificationService();
 
   late final Stream<List<MoneyTransaction>> _transactionsStream;
+  late final Stream<int> _unreadCountStream;
 
   static const Color primaryPink = Color(0xFFE88BAA);
   static const Color backgroundColor = Color(0xFFFFF8FA);
@@ -890,7 +884,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
+
     _transactionsStream = _service.getTransactions();
+    _unreadCountStream = _notificationService.getUnreadCount();
   }
 
   Future<void> _logout(BuildContext context) async {
@@ -909,7 +905,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  // Mở màn hình thống kê (sẽ hoàn thiện sau)
+  // Mở màn hình thống kê
   void _openStatistics() {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -921,10 +917,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   String _formatMoney(double amount) {
     final value = amount.abs().toStringAsFixed(0);
+
     final result = value.replaceAllMapped(
       RegExp(r'\B(?=(\d{3})+(?!\d))'),
       (match) => '.',
     );
+
     return '$result đ';
   }
 
@@ -1252,73 +1250,135 @@ class _DashboardScreenState extends State<DashboardScreen> {
     return Scaffold(
       backgroundColor: backgroundColor,
 
+      // APP BAR
       appBar: _selectedIndex == 0
-    ? AppBar(
-        backgroundColor: backgroundColor,
-        title: const Text(
-          'MoneyMate',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: primaryPink,
-          ),
-        ),
-        actions: [
-          IconButton(
-            tooltip: 'Profile',
-            icon: const Icon(Icons.person_outline),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => const ProfileScreen(),
+          ? AppBar(
+              backgroundColor: backgroundColor,
+              title: const Text(
+                'MoneyMate',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: primaryPink,
                 ),
-              );
-            },
-          ),
-        ],
-      )
-    : null,
+              ),
+              actions: [
+                // Notification button
+                StreamBuilder<int>(
+                  stream: _unreadCountStream,
+                  builder: (context, snapshot) {
+                    final unreadCount = snapshot.data ?? 0;
 
+                    return IconButton(
+                      tooltip: 'Notifications',
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => NotificationsScreen(),
+                          ),
+                        );
+                      },
+                      icon: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          const Icon(
+                            Icons.notifications_none,
+                            color: primaryPink,
+                            size: 27,
+                          ),
+                          if (unreadCount > 0)
+                            Positioned(
+                              right: -5,
+                              top: -5,
+                              child: Container(
+                                padding: const EdgeInsets.all(4),
+                                decoration: const BoxDecoration(
+                                  color: Colors.redAccent,
+                                  shape: BoxShape.circle,
+                                ),
+                                constraints: const BoxConstraints(
+                                  minWidth: 17,
+                                  minHeight: 17,
+                                ),
+                                child: Text(
+                                  unreadCount > 99
+                                      ? '99+'
+                                      : '$unreadCount',
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 9,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+
+                // Profile button
+                IconButton(
+                  tooltip: 'Profile',
+                  icon: const Icon(Icons.person_outline),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const ProfileScreen(),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            )
+          : null,
+
+      // BODY
       body: _selectedIndex == 0
-    ? StreamBuilder<List<MoneyTransaction>>(
-        stream: _transactionsStream,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Text(
-                  'Unable to load dashboard data.\n${snapshot.error}',
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            );
-          }
+          ? StreamBuilder<List<MoneyTransaction>>(
+              stream: _transactionsStream,
+              builder: (context, snapshot) {
+                if (snapshot.hasError) {
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(
+                        'Unable to load dashboard data.\n${snapshot.error}',
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  );
+                }
 
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: CircularProgressIndicator(
-                color: primaryPink,
-              ),
-            );
-          }
+                if (snapshot.connectionState ==
+                    ConnectionState.waiting) {
+                  return const Center(
+                    child: CircularProgressIndicator(
+                      color: primaryPink,
+                    ),
+                  );
+                }
 
-          return _buildHomeContent(
-            snapshot.data ?? [],
-            user,
-          );
-        },
-      )
-    : _selectedIndex == 1
-        ? const TransactionsScreen()
-        : _selectedIndex == 2
-          ? const CategoriesScreen()
-          : _selectedIndex == 3
-            ? const WalletsScreen()
-            : _selectedIndex == 4
-              ? const BudgetsScreen()
-              : const StatisticsScreen(),
+                return _buildHomeContent(
+                  snapshot.data ?? [],
+                  user,
+                );
+              },
+            )
+          : _selectedIndex == 1
+              ? const TransactionsScreen()
+              : _selectedIndex == 2
+                  ? const CategoriesScreen()
+                  : _selectedIndex == 3
+                      ? const WalletsScreen()
+                      : _selectedIndex == 4
+                          ? const BudgetsScreen()
+                          : const StatisticsScreen(),
 
+      // BOTTOM NAVIGATION
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: (index) {
@@ -1331,45 +1391,41 @@ class _DashboardScreenState extends State<DashboardScreen> {
         backgroundColor: Colors.white,
         type: BottomNavigationBarType.fixed,
         items: const [
-  BottomNavigationBarItem(
-    icon: Icon(Icons.home_outlined),
-    activeIcon: Icon(Icons.home),
-    label: 'Home',
-  ),
-  BottomNavigationBarItem(
-    icon: Icon(Icons.receipt_long_outlined),
-    activeIcon: Icon(Icons.receipt_long),
-    label: 'Transactions',
-  ),
-  BottomNavigationBarItem(
-    icon: Icon(Icons.category_outlined),
-    activeIcon: Icon(Icons.category),
-    label: 'Categories',
-  ),
-  BottomNavigationBarItem(
-    icon: Icon(Icons.account_balance_wallet_outlined),
-    activeIcon: Icon(Icons.account_balance_wallet),
-    label: 'Wallets',
-  ),
-  BottomNavigationBarItem(
-  icon: Icon(Icons.pie_chart_outline),
-  activeIcon: Icon(Icons.pie_chart),
-  label: 'Budgets',
-  ),
-  BottomNavigationBarItem(
-  icon: Icon(Icons.bar_chart_outlined),
-  activeIcon: Icon(Icons.bar_chart),
-  label: 'Statistics',
-  ),
-],
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            activeIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.receipt_long_outlined),
+            activeIcon: Icon(Icons.receipt_long),
+            label: 'Transactions',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.category_outlined),
+            activeIcon: Icon(Icons.category),
+            label: 'Categories',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.account_balance_wallet_outlined),
+            activeIcon: Icon(Icons.account_balance_wallet),
+            label: 'Wallets',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.pie_chart_outline),
+            activeIcon: Icon(Icons.pie_chart),
+            label: 'Budgets',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.bar_chart_outlined),
+            activeIcon: Icon(Icons.bar_chart),
+            label: 'Statistics',
+          ),
+        ],
       ),
     );
   }
 }
-
-
-
-
 
 // ==================== QUICK ACTION ====================
 

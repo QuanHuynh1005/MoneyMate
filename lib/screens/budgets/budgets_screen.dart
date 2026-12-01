@@ -7,6 +7,7 @@ import '../../models/transaction_model.dart';
 import '../../services/budget_service.dart';
 import '../../services/category_service.dart';
 import '../../services/transaction_service.dart';
+import '../../services/notification_service.dart';
 
 const Color budgetPink = Color(0xFFE88BAA);
 const Color budgetBackground = Color(0xFFFFF8FA);
@@ -22,6 +23,11 @@ class _BudgetsScreenState extends State<BudgetsScreen> {
   final BudgetService _budgetService = BudgetService();
   final CategoryService _categoryService = CategoryService();
   final TransactionService _transactionService = TransactionService();
+
+  final NotificationService _notificationService =
+    NotificationService();
+
+  String _lastNotificationCheckSignature = '';
 
   late final Stream<List<MoneyBudget>> _budgetsStream;
   late final Stream<List<MoneyCategory>> _categoriesStream;
@@ -62,6 +68,53 @@ class _BudgetsScreenState extends State<BudgetsScreen> {
 
     return spent;
   }
+
+  Future<void> _checkBudgetNotifications(
+  List<MoneyBudget> budgets,
+  List<MoneyTransaction> transactions,
+) async {
+  final signature = budgets.map((budget) {
+    final spent = _getSpentAmount(budget, transactions);
+
+    return '${budget.id}_${budget.limitAmount}_$spent';
+  }).join('|');
+
+  // Chỉ kiểm tra lại khi dữ liệu ngân sách hoặc chi tiêu thay đổi.
+  if (signature == _lastNotificationCheckSignature) return;
+
+  _lastNotificationCheckSignature = signature;
+
+  for (final budget in budgets) {
+    if (budget.limitAmount <= 0) continue;
+
+    final spent = _getSpentAmount(budget, transactions);
+    final percentage = spent / budget.limitAmount;
+
+    if (percentage >= 1) {
+      await _notificationService.createNotificationIfNotExists(
+        id: 'budget_${budget.id}_100',
+        title: 'Ngân sách đã vượt giới hạn',
+        message: 'Danh mục ${budget.category} đã sử dụng '
+            '${(percentage * 100).round()}% ngân sách '
+            '(${_formatMoney(spent)} / '
+            '${_formatMoney(budget.limitAmount)}).',
+        type: 'danger',
+        budgetId: budget.id,
+      );
+    } else if (percentage >= 0.8) {
+      await _notificationService.createNotificationIfNotExists(
+        id: 'budget_${budget.id}_80',
+        title: 'Cảnh báo ngân sách',
+        message: 'Danh mục ${budget.category} đã sử dụng '
+            '${(percentage * 100).round()}% ngân sách '
+            '(${_formatMoney(spent)} / '
+            '${_formatMoney(budget.limitAmount)}).',
+        type: 'warning',
+        budgetId: budget.id,
+      );
+    }
+  }
+}
 
   String _formatMoney(double amount) {
     final value = amount.round().toString();
@@ -256,6 +309,12 @@ class _BudgetsScreenState extends State<BudgetsScreen> {
                   }
 
                   final budgets = budgetSnapshot.data!;
+
+                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (!mounted) return;
+
+                    _checkBudgetNotifications(budgets, transactions);
+                  });
 
                   if (budgets.isEmpty) {
                     return Center(
