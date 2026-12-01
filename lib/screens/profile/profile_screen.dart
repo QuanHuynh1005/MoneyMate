@@ -103,6 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  
   // Logout
   Future<void> _logout() async {
     final confirm = await showDialog<bool>(
@@ -134,10 +135,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
       },
     );
 
-    if (confirm != true) return;
+    if (confirm != true || !mounted) return;
 
-    await FirebaseAuth.instance.signOut();
+    try {
+      await FirebaseAuth.instance.signOut();
+
+      if (!mounted) return;
+
+      // Quay về màn hình gốc.
+      // AuthWrapper sẽ tự hiển thị LoginScreen.
+      Navigator.of(context).popUntil(
+        (route) => route.isFirst,
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Đăng xuất thất bại. Vui lòng thử lại.'),
+          backgroundColor: Colors.redAccent,
+        ),
+      );
+    }
   }
+
 
   @override
   Widget build(BuildContext context) {
