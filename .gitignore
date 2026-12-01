@@ -41,3 +41,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+.vscode/
+build 2/
+build_log.txt
+release_log.txt
