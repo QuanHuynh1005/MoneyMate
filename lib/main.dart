@@ -907,12 +907,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   // Mở màn hình thống kê
   void _openStatistics() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Statistics feature is coming soon!'),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
+    setState(() {
+      _selectedIndex = 5;
+    });
   }
 
   String _formatMoney(double amount) {
