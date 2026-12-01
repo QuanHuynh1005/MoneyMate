@@ -8,6 +8,7 @@ import 'services/transaction_service.dart';
 import 'screens/transactions/add_transaction_screen.dart';
 import 'screens/categories/categories_screen.dart';
 import 'screens/wallets/wallets_screen.dart';
+import 'screens/budgets/budgets_screen.dart';
 
 import 'firebase_options.dart';
 
@@ -1302,8 +1303,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     : _selectedIndex == 1
         ? const TransactionsScreen()
         : _selectedIndex == 2
-            ? const CategoriesScreen()
-            : const WalletsScreen(),
+          ? const CategoriesScreen()
+          : _selectedIndex == 3
+            ? const WalletsScreen()
+            : const BudgetsScreen(),
 
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _selectedIndex,
@@ -1336,6 +1339,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
     icon: Icon(Icons.account_balance_wallet_outlined),
     activeIcon: Icon(Icons.account_balance_wallet),
     label: 'Wallets',
+  ),
+  BottomNavigationBarItem(
+  icon: Icon(Icons.pie_chart_outline),
+  activeIcon: Icon(Icons.pie_chart),
+  label: 'Budgets',
   ),
 ],
       ),
