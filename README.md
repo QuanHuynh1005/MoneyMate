@@ -1,16 +1,317 @@
-# moneymate
+# MoneyMate – Personal Finance Management App
 
-A new Flutter project.
+**MoneyMate** is a mobile application designed to help users manage their personal finances, track income and expenses, organize wallets, and monitor monthly budgets.
 
-## Getting Started
+MoneyMate được xây dựng bằng Flutter và Firebase, hướng đến việc cung cấp một giao diện đơn giản, trực quan và thuận tiện cho việc quản lý tài chính cá nhân hằng ngày.
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## 1. Project Overview
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+| Information | Details |
+|---|---|
+| Project Name | MoneyMate |
+| Project Type | Mobile Application |
+| Platform | Android |
+| Development Framework | Flutter |
+| Programming Language | Dart |
+| Backend Services | Firebase |
+| Database | Cloud Firestore |
+| Authentication | Firebase Authentication |
+| Version | 1.0.0 |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+**Project Objective**
+
+The main goal of MoneyMate is to provide users with a convenient way to monitor their financial activities, understand their spending habits, and manage their budgets effectively.
+
+Mục tiêu của dự án là xây dựng một ứng dụng quản lý tài chính cá nhân có đầy đủ các chức năng cơ bản, đồng thời thực hành quy trình phát triển một ứng dụng mobile thực tế.
+
+## 2. Key Features
+
+### 2.1. User Authentication
+- Register a new account.
+- Login with email and password.
+- Forgot password and password reset.
+- Logout from the application.
+
+Hỗ trợ xác thực người dùng thông qua Firebase Authentication.
+
+### 2.2. Dashboard
+- Display total balance.
+- View total income and expenses.
+- Quick access to frequently used features.
+- Display the latest transactions.
+- Show unread notification count.
+
+Dashboard cung cấp cái nhìn tổng quan về tình hình tài chính của người dùng.
+
+### 2.3. Transaction Management
+- Add new income and expense transactions.
+- Edit existing transactions.
+- Delete transactions.
+- Categorize transactions.
+- Search and filter transactions.
+- Manage transaction date, amount, title, and notes.
+
+Cho phép người dùng quản lý các khoản thu và chi, theo dõi lịch sử giao dịch và phân loại các hoạt động tài chính.
+
+### 2.4. Category Management
+- Create custom categories.
+- Edit category information.
+- Delete categories.
+- Organize income and expense categories.
+
+Người dùng có thể quản lý danh mục thu nhập và chi tiêu để phân loại giao dịch dễ dàng hơn.
+
+### 2.5. Wallet Management
+- Create wallets.
+- Edit wallet information.
+- Delete wallets.
+- Manage different sources of money.
+
+Hỗ trợ quản lý nhiều ví nhằm giúp người dùng theo dõi các nguồn tiền khác nhau.
+
+### 2.6. Budget Management
+- Create monthly budgets.
+- Set spending limits by category.
+- Track spending progress.
+- View remaining budget.
+- Identify exceeded budgets.
+
+Giúp người dùng thiết lập ngân sách, theo dõi mức độ sử dụng ngân sách và kiểm soát chi tiêu.
+
+### 2.7. Statistics
+- View financial statistics.
+- Analyze income and expenses.
+- Monitor spending activities.
+
+Cung cấp thông tin thống kê để người dùng có thể theo dõi và đánh giá tình hình tài chính.
+
+### 2.8. Notifications
+- View in-app notifications.
+- Track unread notifications.
+- Mark notifications as read.
+
+Hỗ trợ thông báo bên trong ứng dụng để người dùng theo dõi các thông tin liên quan.
+
+## 3. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Flutter | Mobile application development |
+| Dart | Main programming language |
+| Firebase Authentication | User authentication |
+| Cloud Firestore | Cloud database |
+| Firebase Core | Firebase initialization |
+| Material Design | User interface components |
+| Git & GitHub | Version control and source code management |
+| Android Studio | Development environment |
+| Visual Studio Code | Code editor |
+
+### Main Dependencies
+
+Các thư viện chính được sử dụng trong dự án:
+
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  firebase_core: ^4.7.0
+  firebase_auth: ^6.4.0
+  cloud_firestore: ^6.3.0
+```
+
+## 4. Application Screens
+
+The application includes the following main screens:
+
+- Login & Register
+- Dashboard
+- Transactions
+- Add / Edit Transaction
+- Categories Management
+- Wallets Management
+- Budgets Management
+- Statistics
+- Profile
+- Notifications
+
+Một số ảnh giao diện của ứng dụng sẽ được bổ sung trong thư mục `screenshots/`.
+
+<!-- Add screenshots here after capturing the actual application UI -->
+
+## 5. Project Structure
+
+```text
+MoneyMate/
+│
+├── android/
+│
+├── lib/
+│   ├── main.dart
+│   ├── firebase_options.dart
+│   │
+│   ├── models/
+│   │
+│   ├── services/
+│   │
+│   └── screens/
+│       ├── transactions/
+│       ├── categories/
+│       ├── wallets/
+│       ├── budgets/
+│       ├── statistics/
+│       ├── profile/
+│       └── notifications/
+│
+├── test/
+│
+├── pubspec.yaml
+├── pubspec.lock
+└── README.md
+```
+
+**Folder descriptions:**
+
+- `models/`: Defines data models used throughout the application.
+- `services/`: Contains services responsible for communicating with Firebase and handling application data.
+- `screens/`: Contains the UI screens and features of the application.
+- `firebase_options.dart`: Stores Firebase configuration generated by FlutterFire CLI.
+- `android/`: Contains Android-specific project configuration.
+
+## 6. Getting Started
+
+### 6.1. Prerequisites
+
+Before running the application, make sure you have installed:
+
+- Flutter SDK
+- Dart SDK (included with Flutter)
+- Android Studio or Visual Studio Code
+- Android SDK
+- Git
+
+Kiểm tra môi trường Flutter bằng lệnh:
+
+```bash
+flutter doctor
+```
+
+### 6.2. Clone the Repository
+
+Open Terminal and run:
+
+```bash
+git clone https://github.com/QuanHuynh1005/MoneyMate.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd MoneyMate
+```
+
+### 6.3. Install Dependencies
+
+Run the following command:
+
+```bash
+flutter pub get
+```
+
+Lệnh này sẽ tải và cài đặt các dependencies cần thiết được khai báo trong `pubspec.yaml`.
+
+### 6.4. Firebase Configuration
+
+MoneyMate has been configured to connect to its Firebase project.
+
+**You do not need to create a new Firebase project or log in to Firebase Console to run the application.**
+
+Người review chỉ cần tải source code về và chạy ứng dụng. Firebase configuration đã được thiết lập sẵn trong dự án.
+
+The application uses:
+- Firebase Authentication for user authentication.
+- Cloud Firestore for storing application data.
+- Android package name: `com.example.moneymate`.
+
+Firebase configuration files used by the project include:
+
+- `lib/firebase_options.dart`
+- `android/app/google-services.json` (if using the Google Services configuration file)
+
+**Note:** The Firebase configuration files must be included in the GitHub repository for a fresh clone to work without additional Firebase setup. Nếu thiếu file cấu hình, ứng dụng có thể không khởi tạo được Firebase.
+
+### 6.5. Run the Application
+
+Connect an Android device with USB debugging enabled or start an Android emulator.
+
+Check available devices:
+
+```bash
+flutter devices
+```
+
+Run the application:
+
+```bash
+flutter run
+```
+
+Or run on a specific device:
+
+```bash
+flutter run -d <device_id>
+```
+
+Sau khi build thành công, ứng dụng MoneyMate sẽ được cài đặt và khởi chạy trên thiết bị Android.
+
+## 7. Build APK
+
+To generate a release APK, run:
+
+```bash
+flutter build apk --release
+```
+
+The generated APK can be found at:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+Bạn có thể sử dụng file APK này để cài đặt ứng dụng trên thiết bị Android tương thích.
+
+## 8. Security
+
+MoneyMate uses Firebase Authentication and Cloud Firestore to manage user accounts and application data.
+
+Một số lưu ý bảo mật:
+- Firestore Security Rules should restrict users to accessing only their own data.
+- Avoid unrestricted read and write permissions.
+- Do not commit Firebase service account private keys or other sensitive credentials.
+- Firebase client configuration is not a replacement for proper database security rules.
+
+## 9. Future Improvements
+
+Potential improvements for future versions:
+
+- Add more financial reports and visual charts.
+- Improve user experience and interface design.
+- Add recurring transactions.
+- Improve budget alerts.
+- Support additional currencies.
+- Expand automated testing and test coverage.
+
+Một số chức năng có thể được phát triển thêm nhằm nâng cao trải nghiệm người dùng và khả năng quản lý tài chính.
+
+## 10. Author
+
+**Huỳnh Quang Minh Quân**
+
+- GitHub: [QuanHuynh1005](https://github.com/QuanHuynh1005)
+- Project Repository: [MoneyMate](https://github.com/QuanHuynh1005/MoneyMate)
+
+---
+
+**MoneyMate – Take Control of Your Money, Manage Your Future.**
