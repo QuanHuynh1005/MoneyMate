@@ -1,13 +1,66 @@
+
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
   static const Color primaryPink = Color(0xFFE88BAA);
   static const Color backgroundColor = Color(0xFFFFF8FA);
 
-  Future<void> _resetPassword(BuildContext context) async {
+  // Edit display name
+  Future<void> _editName() async {
+    final user = FirebaseAuth.instance.currentUser;
+
+    if (user == null) return;
+
+    final newName = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) {
+        return _EditNameDialog(
+          initialName: user.displayName ?? '',
+        );
+      },
+    );
+
+    if (newName == null || newName.trim().isEmpty) return;
+
+    try {
+      await user.updateDisplayName(newName.trim());
+      await user.reload();
+
+      if (!mounted) return;
+
+      setState(() {});
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Name updated successfully!'),
+          backgroundColor: Colors.green,
+        ),
+      );
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            e.code == 'network-request-failed'
+                ? 'No internet connection.'
+                : 'Could not update name. Please try again.',
+          ),
+        ),
+      );
+    }
+  }
+
+  // Reset password
+  Future<void> _resetPassword() async {
     final user = FirebaseAuth.instance.currentUser;
     final email = user?.email;
 
@@ -25,16 +78,18 @@ class ProfileScreen extends StatelessWidget {
         email: email,
       );
 
-      if (!context.mounted) return;
+      if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Đã gửi email đặt lại mật khẩu đến $email'),
+          content: Text(
+            'Đã gửi email đặt lại mật khẩu đến $email',
+          ),
           backgroundColor: Colors.green,
         ),
       );
     } on FirebaseAuthException catch (e) {
-      if (!context.mounted) return;
+      if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -48,7 +103,8 @@ class ProfileScreen extends StatelessWidget {
     }
   }
 
-  Future<void> _logout(BuildContext context) async {
+  // Logout
+  Future<void> _logout() async {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (dialogContext) {
@@ -160,10 +216,17 @@ class ProfileScreen extends StatelessWidget {
             ),
 
             _profileTile(
+              icon: Icons.edit_outlined,
+              title: 'Edit name',
+              subtitle: 'Change your display name',
+              onTap: _editName,
+            ),
+
+            _profileTile(
               icon: Icons.lock_outline,
               title: 'Reset password',
               subtitle: 'Send a password reset link to your email',
-              onTap: () => _resetPassword(context),
+              onTap: _resetPassword,
             ),
 
             const SizedBox(height: 25),
@@ -189,7 +252,7 @@ class ProfileScreen extends StatelessWidget {
             SizedBox(
               height: 52,
               child: OutlinedButton.icon(
-                onPressed: () => _logout(context),
+                onPressed: _logout,
                 icon: const Icon(Icons.logout),
                 label: const Text('LOG OUT'),
                 style: OutlinedButton.styleFrom(
@@ -209,6 +272,7 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
+  // Profile tile
   Widget _profileTile({
     required IconData icon,
     required String title,
@@ -248,6 +312,71 @@ class ProfileScreen extends StatelessWidget {
             ? null
             : const Icon(Icons.chevron_right),
       ),
+    );
+  }
+}
+
+// Edit name dialog
+class _EditNameDialog extends StatefulWidget {
+  final String initialName;
+
+  const _EditNameDialog({
+    required this.initialName,
+  });
+
+  @override
+  State<_EditNameDialog> createState() => _EditNameDialogState();
+}
+
+class _EditNameDialogState extends State<_EditNameDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = TextEditingController(
+      text: widget.initialName,
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Edit name'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: 40,
+        textCapitalization: TextCapitalization.words,
+        decoration: const InputDecoration(
+          labelText: 'Display name',
+          hintText: 'Enter your name',
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () {
+            Navigator.pop(context);
+          },
+          child: const Text('Cancel'),
+        ),
+        ElevatedButton(
+          onPressed: () {
+            Navigator.pop(
+              context,
+              _controller.text.trim(),
+            );
+          },
+          child: const Text('Save'),
+        ),
+      ],
     );
   }
 }
