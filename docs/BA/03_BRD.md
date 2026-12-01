@@ -1,212 +1,197 @@
-# MoneyMate -- Business Requirements Document (BRD)
+# MONEY MATE – TÀI LIỆU YÊU CẦU NGHIỆP VỤ (BUSINESS REQUIREMENTS DOCUMENT)
 
-  Thuộc tính      Nội dung
-  --------------- -----------------------------------------------
-  Tài liệu        BRD
-  Phiên bản       1.0
-  Trạng thái      Draft
-  Ngày cập nhật   01/12/2026
-  Cơ sở           Chức năng hiện có trong source code MoneyMate
+**Tên dự án:** MoneyMate – Ứng dụng quản lý tài chính cá nhân  
+**Tên tài liệu:** Business Requirements Document (BRD)  
+**Mã tài liệu:** MM-BA-BRD-001  
+**Phiên bản:** 1.0  
+**Trạng thái:** Draft  
+**Người thực hiện:** Business Analyst – Portfolio Project
 
-## 1. Mục đích
+---
 
-BRD này ghi nhận phạm vi nghiệp vụ MoneyMate đang hỗ trợ theo ứng dụng
-đã xây dựng. Vì dự án được mô tả theo source code, các mục tiêu và nhu
-cầu không có tài liệu xác nhận từ người dùng được xem là mô tả mục đích
-của chức năng, không phải kết quả khảo sát.
+## 1. Mục đích tài liệu (Document Purpose)
 
-## 2. Mô tả nghiệp vụ hiện tại
+Tài liệu Business Requirements Document (BRD) được xây dựng nhằm xác định và mô tả các yêu cầu nghiệp vụ của ứng dụng MoneyMate.
 
-MoneyMate cho phép người dùng: - Đăng ký/đăng nhập và quản lý phiên. -
-Ghi nhận giao dịch thu và chi. - Phân loại giao dịch theo danh mục. -
-Gắn giao dịch với ví. - Thiết lập ngân sách chi theo danh mục và
-tháng. - Xem tổng hợp thu/chi và thống kê theo tháng. - Nhận và quản lý
-thông báo trong ứng dụng. - Xem/sửa một số thông tin hồ sơ.
+Tài liệu giúp làm rõ những vấn đề mà người dùng đang gặp phải, nhu cầu cần giải quyết, mục tiêu nghiệp vụ và các yêu cầu mà hệ thống cần đáp ứng.
 
-## 3. Phạm vi
+BRD đóng vai trò là cơ sở để phát triển các tài liệu chi tiết hơn như Functional Requirements Document (FRD), User Stories, Use Case và Acceptance Criteria.
 
-### 3.1 Phạm vi hiện có
+## 2. Tổng quan nghiệp vụ (Business Overview)
 
-  -----------------------------------------------------------------------
-  ID                      Nhóm nghiệp vụ          Mô tả
-  ----------------------- ----------------------- -----------------------
-  BR-01                   Tài khoản               Đăng ký, đăng nhập,
-                                                  quên mật khẩu, đăng
-                                                  xuất
+### 2.1. Bối cảnh nghiệp vụ
 
-  BR-02                   Giao dịch               CRUD giao dịch thu/chi
+Người dùng cần quản lý nhiều hoạt động tài chính cá nhân như nhận thu nhập, chi tiêu, theo dõi số dư và kiểm soát ngân sách.
 
-  BR-03                   Danh mục                Quản lý danh mục
-                                                  income/expense
+Khi sử dụng các phương pháp ghi chép thủ công hoặc nhiều công cụ riêng biệt, người dùng có thể gặp khó khăn trong việc tổng hợp dữ liệu và đánh giá tình hình tài chính.
 
-  BR-04                   Ví                      Quản lý ví và tính số
-                                                  dư
+MoneyMate được xây dựng nhằm cung cấp một nền tảng tập trung để hỗ trợ người dùng quản lý các hoạt động tài chính cá nhân.
 
-  BR-05                   Ngân sách               Quản lý hạn mức theo
-                                                  danh mục chi và tháng
+### 2.2. Vấn đề nghiệp vụ
 
-  BR-06                   Tổng quan               Dashboard tổng
-                                                  thu/chi/số dư và giao
-                                                  dịch gần đây
+| Mã | Vấn đề | Ảnh hưởng |
+|---|---|---|
+| PB-01 | Người dùng khó quản lý các giao dịch thu nhập và chi tiêu tập trung. | Dữ liệu tài chính dễ bị phân tán. |
+| PB-02 | Người dùng thiếu thông tin tổng quan về tình hình thu chi. | Khó đánh giá tình hình tài chính. |
+| PB-03 | Các khoản chi tiêu chưa được phân loại rõ ràng. | Khó xác định nhóm chi tiêu chính. |
+| PB-04 | Người dùng gặp khó khăn khi theo dõi ngân sách. | Có nguy cơ chi tiêu vượt kế hoạch. |
+| PB-05 | Người dùng cần nhiều thao tác để xem lại lịch sử giao dịch. | Tốn thời gian tra cứu thông tin. |
 
-  BR-07                   Thống kê                Tổng hợp theo tháng và
-                                                  theo danh mục chi
+## 3. Mục tiêu nghiệp vụ (Business Goals)
 
-  BR-08                   Thông báo               Thông báo ngân sách
-                                                  trong ứng dụng và thao
-                                                  tác đọc/xóa
+| Mã | Mục tiêu | Kết quả mong đợi |
+|---|---|---|
+| BG-01 | Tập trung hóa dữ liệu tài chính cá nhân. | Người dùng quản lý thông tin tài chính trên một ứng dụng. |
+| BG-02 | Đơn giản hóa việc ghi nhận giao dịch. | Người dùng có thể ghi nhận các khoản thu và chi. |
+| BG-03 | Cải thiện khả năng theo dõi tài chính. | Người dùng xem được thông tin tổng quan về thu chi. |
+| BG-04 | Hỗ trợ quản lý nhiều ví tiền. | Người dùng theo dõi được các nguồn tiền riêng biệt. |
+| BG-05 | Hỗ trợ kiểm soát ngân sách. | Người dùng thiết lập và theo dõi ngân sách. |
+| BG-06 | Hỗ trợ phân tích thói quen chi tiêu. | Người dùng xem được số liệu thống kê tài chính. |
 
-  BR-09                   Hồ sơ                   Xem thông tin, sửa
-                                                  displayName, reset
-                                                  password
-  -----------------------------------------------------------------------
+## 4. Phạm vi nghiệp vụ (Business Scope)
 
-## 4. Quy tắc nghiệp vụ hiện tại
+### 4.1. Trong phạm vi (In Scope)
 
-  ---------------------------------------------------------------------
-  ID                                 Quy tắc
-  ---------------------------------- ----------------------------------
-  BRule-01                           Giao dịch có type income hoặc
-                                     expense
+Dự án tập trung vào các nghiệp vụ:
 
-  BRule-02                           Transaction title không được rỗng
-                                     sau trim
+1. Quản lý tài khoản người dùng.
+2. Quản lý giao dịch thu nhập và chi tiêu.
+3. Quản lý ví tiền.
+4. Quản lý danh mục giao dịch.
+5. Quản lý ngân sách.
+6. Theo dõi và thống kê tài chính.
+7. Hiển thị thông báo trong ứng dụng.
+8. Quản lý hồ sơ cá nhân.
 
-  BRule-03                           Transaction amount phải lớn hơn 0
+### 4.2. Ngoài phạm vi (Out of Scope)
 
-  BRule-04                           Form giao dịch yêu cầu category và
-                                     wallet
+- Kết nối trực tiếp với ngân hàng.
+- Tự động đồng bộ giao dịch từ tài khoản ngân hàng.
+- Chuyển tiền giữa các tài khoản ngân hàng.
+- Thanh toán hóa đơn trực tuyến.
+- Quản lý danh mục đầu tư.
+- Tư vấn tài chính bằng AI.
 
-  BRule-05                           Dashboard balance = tổng income −
-                                     tổng expense
+## 5. Các bên liên quan (Stakeholders)
 
-  BRule-06                           Wallet balance = initialBalance +
-                                     income liên kết − expense liên kết
+| Mã | Stakeholder | Vai trò |
+|---|---|---|
+| ST-01 | Project Owner | Định hướng và xác định mục tiêu sản phẩm. |
+| ST-02 | Business Analyst | Phân tích và tài liệu hóa yêu cầu nghiệp vụ. |
+| ST-03 | Developer | Phát triển các chức năng của hệ thống. |
+| ST-04 | Tester | Kiểm thử và đánh giá mức độ đáp ứng yêu cầu. |
+| ST-05 | End User | Sử dụng ứng dụng và cung cấp phản hồi. |
 
-  BRule-07                           Budget được lưu theo category và
-                                     month `YYYY-MM`
+## 6. Yêu cầu nghiệp vụ (Business Requirements)
 
-  BRule-08                           Budget spent tính expense cùng tên
-                                     category và cùng tháng
+Các yêu cầu nghiệp vụ dưới đây mô tả những khả năng mà MoneyMate cần cung cấp để giải quyết các vấn đề đã xác định.
 
-  BRule-09                           Ngưỡng \>=80% tạo warning; \>=100%
-                                     tạo danger notification
+| Mã yêu cầu | Tên yêu cầu | Mô tả nghiệp vụ | Ưu tiên |
+|---|---|---|---|
+| BR-01 | Quản lý tài khoản | Hệ thống cho phép người dùng đăng ký, đăng nhập và truy cập tài khoản cá nhân. | Must Have |
+| BR-02 | Ghi nhận giao dịch | Hệ thống cho phép người dùng ghi nhận các khoản thu nhập và chi tiêu. | Must Have |
+| BR-03 | Quản lý giao dịch | Người dùng có thể xem, chỉnh sửa và xóa các giao dịch đã ghi nhận. | Must Have |
+| BR-04 | Quản lý ví | Hệ thống cho phép người dùng tạo và quản lý nhiều ví tiền. | Must Have |
+| BR-05 | Quản lý danh mục | Người dùng có thể quản lý danh mục phục vụ phân loại giao dịch. | Must Have |
+| BR-06 | Quản lý ngân sách | Hệ thống hỗ trợ người dùng thiết lập và theo dõi ngân sách chi tiêu. | Must Have |
+| BR-07 | Tổng quan tài chính | Hệ thống cung cấp thông tin tổng quan về thu nhập, chi tiêu và số dư. | Must Have |
+| BR-08 | Thống kê tài chính | Hệ thống cung cấp dữ liệu thống kê giúp người dùng đánh giá tình hình thu chi. | Should Have |
+| BR-09 | Thông báo | Hệ thống hỗ trợ hiển thị các thông báo trong ứng dụng. | Could Have |
+| BR-10 | Quản lý hồ sơ | Người dùng có thể xem và quản lý thông tin hồ sơ cá nhân. | Should Have |
 
-  BRule-10                           Category name không trùng trong
-                                     cùng type; khác type có thể trùng
+### 6.1. Quy tắc ưu tiên (Priority Definition)
 
-  BRule-11                           Wallet name không trùng không phân
-                                     biệt hoa/thường
+Dự án sử dụng phương pháp MoSCoW để phân loại mức độ ưu tiên:
 
-  BRule-12                           Budget trùng category + month bị
-                                     chặn bởi kiểm tra hiện tại
+| Mức độ | Ý nghĩa |
+|---|---|
+| Must Have | Yêu cầu bắt buộc để sản phẩm đáp ứng mục tiêu chính. |
+| Should Have | Yêu cầu quan trọng nhưng không quyết định khả năng vận hành cốt lõi. |
+| Could Have | Yêu cầu có thể triển khai nếu còn nguồn lực. |
+| Won't Have | Yêu cầu chưa được triển khai trong phiên bản hiện tại. |
 
-  BRule-13                           Service truy vấn theo UID đang
-                                     đăng nhập
+**Lưu ý:** Mức độ ưu tiên trong BRD là đánh giá đề xuất cho portfolio, không phải kết quả của một buổi họp xác nhận với khách hàng thực tế.
 
-  BRule-14                           Màn hình Wallet chặn xóa ví nếu có
-                                     giao dịch liên kết
+## 7. Quy tắc nghiệp vụ (Business Rules)
 
-  BRule-15                           Category delete hiện chưa kiểm tra
-                                     giao dịch/ngân sách tham chiếu
-  ---------------------------------------------------------------------
+Các quy tắc nghiệp vụ xác định những nguyên tắc mà hệ thống cần tuân thủ khi xử lý dữ liệu tài chính.
 
-## 5. Tiêu chí nghiệp vụ tương ứng với chức năng hiện có
+| Mã | Quy tắc | Mô tả |
+|---|---|---|
+| RULE-01 | Xác thực người dùng | Người dùng phải đăng nhập để truy cập dữ liệu thuộc tài khoản cá nhân. |
+| RULE-02 | Phân loại giao dịch | Mỗi giao dịch phải được xác định là thu nhập hoặc chi tiêu. |
+| RULE-03 | Giá trị giao dịch | Số tiền giao dịch phải lớn hơn 0. |
+| RULE-04 | Gắn ví | Giao dịch cần được liên kết với ví tương ứng để phục vụ theo dõi tài chính. |
+| RULE-05 | Tính số dư | Số dư ví được xác định dựa trên số dư ban đầu và các giao dịch liên quan. |
+| RULE-06 | Phân loại danh mục | Danh mục giao dịch cần phù hợp với loại giao dịch tương ứng. |
+| RULE-07 | Theo dõi ngân sách | Chi tiêu được đối chiếu với ngân sách tương ứng theo cấu hình của người dùng. |
+| RULE-08 | Bảo mật dữ liệu | Người dùng chỉ được truy cập dữ liệu thuộc tài khoản của mình. |
 
-Các tiêu chí dưới đây là mô tả kết quả cần quan sát khi kiểm thử; chưa
-phải kết quả test đã thực hiện.
+## 8. Tiêu chí nghiệm thu nghiệp vụ (Business Acceptance Criteria)
 
-  ---------------------------------------------------------------------
-  ID                                 Tiêu chí
-  ---------------------------------- ----------------------------------
-  AC-01                              Đăng nhập thành công thì ứng dụng
-                                     điều hướng vào Dashboard
+Các tiêu chí sau được sử dụng để đánh giá ở cấp độ nghiệp vụ xem hệ thống có đáp ứng nhu cầu chính hay không.
 
-  AC-02                              Thêm giao dịch hợp lệ thì giao
-                                     dịch xuất hiện trong danh sách
+| Mã | Yêu cầu liên quan | Tiêu chí nghiệm thu |
+|---|---|---|
+| BAC-01 | BR-01 | Người dùng có thể đăng ký và đăng nhập bằng tài khoản hợp lệ. |
+| BAC-02 | BR-02 | Người dùng có thể ghi nhận một giao dịch thu nhập hoặc chi tiêu với thông tin hợp lệ. |
+| BAC-03 | BR-03 | Người dùng có thể xem và cập nhật thông tin giao dịch đã tạo. |
+| BAC-04 | BR-04 | Người dùng có thể tạo và quản lý các ví tiền riêng biệt. |
+| BAC-05 | BR-05 | Người dùng có thể quản lý danh mục phục vụ phân loại giao dịch. |
+| BAC-06 | BR-06 | Người dùng có thể thiết lập ngân sách và theo dõi mức sử dụng ngân sách. |
+| BAC-07 | BR-07 | Hệ thống hiển thị thông tin tổng quan tài chính dựa trên dữ liệu giao dịch. |
+| BAC-08 | BR-08 | Người dùng có thể xem thống kê tài chính từ dữ liệu đã ghi nhận. |
+| BAC-09 | BR-09 | Hệ thống có thể hiển thị thông báo trong ứng dụng. |
+| BAC-10 | BR-10 | Người dùng có thể truy cập và xem thông tin hồ sơ cá nhân. |
 
-  AC-03                              Sửa/xóa giao dịch thì dữ liệu danh
-                                     sách được cập nhật
+## 9. Giả định và ràng buộc (Assumptions & Constraints)
 
-  AC-04                              Số dư ví thay đổi theo giao dịch
-                                     gắn với ví
+### 9.1. Giả định (Assumptions)
 
-  AC-05                              Budget hiển thị limit, spent và
-                                     remaining theo category/month
+- Người dùng chủ động nhập thông tin giao dịch.
+- Người dùng có kết nối Internet khi sử dụng các chức năng cần truy cập Firebase.
+- Mỗi tài khoản người dùng có dữ liệu tài chính riêng.
+- Người dùng cung cấp thông tin giao dịch chính xác.
+- Người dùng có kiến thức cơ bản để sử dụng ứng dụng di động.
 
-  AC-06                              Budget tạo notification khi đạt
-                                     ngưỡng 80% và 100%
+### 9.2. Ràng buộc (Constraints)
 
-  AC-07                              Statistics hiển thị tổng income,
-                                     expense, net và expense theo
-                                     category trong tháng
+- Ứng dụng được phát triển bằng Flutter.
+- Firebase Authentication được sử dụng để xác thực.
+- Cloud Firestore được sử dụng để lưu trữ dữ liệu.
+- Số liệu thống kê phụ thuộc vào dữ liệu do người dùng cung cấp.
+- Phiên bản hiện tại chưa tích hợp hệ thống ngân hàng bên ngoài.
 
-  AC-08                              Các service truy vấn dữ liệu dưới
-                                     UID hiện tại; cần kiểm tra
-                                     Security Rules để xác minh quyền
-                                     truy cập backend
-  ---------------------------------------------------------------------
+## 10. Phụ thuộc nghiệp vụ (Business Dependencies)
 
-## 6. Vấn đề / hạn chế đã nhận diện từ code
+| Mã | Thành phần phụ thuộc | Mục đích |
+|---|---|---|
+| DEP-01 | Firebase Authentication | Xác thực và quản lý trạng thái đăng nhập. |
+| DEP-02 | Cloud Firestore | Lưu trữ dữ liệu người dùng và giao dịch. |
+| DEP-03 | Internet Connection | Hỗ trợ trao đổi dữ liệu với dịch vụ Firebase. |
+| DEP-04 | Transaction Data | Cung cấp dữ liệu đầu vào cho thống kê và theo dõi ngân sách. |
 
-  -----------------------------------------------------------------------
-  ID                      Vấn đề                  Ghi chú
-  ----------------------- ----------------------- -----------------------
-  ISSUE-01                Chưa xác minh Firestore Repo không có
-                          rules đang deploy       `firestore.rules` trong
-                                                  lần rà soát
+## 11. Ma trận truy vết yêu cầu nghiệp vụ (Business Requirement Traceability)
 
-  ISSUE-02                Budget duplicate check  Chưa đảm bảo chống thao
-                          phía client             tác đồng thời
+Ma trận dưới đây liên kết các yêu cầu nghiệp vụ với nhóm chức năng tương ứng trong MoneyMate.
 
-  ISSUE-03                Budget lưu category     Đổi tên category có thể
-                          bằng tên                ảnh hưởng tính spent
+| Mã yêu cầu | Nhóm chức năng | Thành phần liên quan |
+|---|---|---|
+| BR-01 | Authentication | Firebase Authentication |
+| BR-02 | Transaction Management | Transaction |
+| BR-03 | Transaction Management | Transaction |
+| BR-04 | Wallet Management | Wallet |
+| BR-05 | Category Management | Category |
+| BR-06 | Budget Management | Budget |
+| BR-07 | Dashboard | Financial Overview |
+| BR-08 | Statistics | Statistics |
+| BR-09 | Notifications | Notification |
+| BR-10 | Profile Management | Profile |
 
-  ISSUE-04                Category delete chưa    Có thể còn
-                          kiểm tra tham chiếu     transaction/budget dùng
-                                                  tên danh mục cũ
+## 12. Kết luận (Conclusion)
 
-  ISSUE-05                Transaction update ghi  Có thể thay đổi thời
-                          createdAt               điểm tạo ban đầu
-                          serverTimestamp         
+Tài liệu BRD đã xác định các vấn đề nghiệp vụ, mục tiêu, phạm vi và các yêu cầu chính của ứng dụng MoneyMate.
 
-  ISSUE-06                Dashboard balance và    Dashboard không cộng
-                          tổng wallet balance     initialBalance
-                          khác công thức          
+Các yêu cầu nghiệp vụ được xây dựng nhằm đảm bảo sản phẩm tập trung giải quyết nhu cầu quản lý tài chính cá nhân, đồng thời tạo cơ sở cho quá trình phân tích chức năng và kiểm thử hệ thống.
 
-  ISSUE-07                Budget gửi type danger, Type cần thống nhất
-                          Notifications screen    
-                          nhận diện exceeded là   
-                          màu đỏ                  
-
-  ISSUE-08                Test hiện tại chưa kiểm Test chỉ expect object
-                          thử UI/nghiệp vụ        MoneyMateApp không null
-  -----------------------------------------------------------------------
-
-## 7. Giả định / nội dung chưa xác minh
-
--   Nhu cầu sử dụng thực tế của người dùng chưa được khảo sát.
--   Mức độ dễ sử dụng chưa được usability test.
--   Firestore Security Rules đang deploy chưa được xác minh.
--   Hiệu năng và khả năng xử lý dữ liệu lớn chưa được đo.
--   Chưa có UAT hoặc sign-off được ghi nhận.
-
-## 8. Traceability BRD -- module
-
-  BR      Module
-  ------- --------------------------
-  BR-01   Authentication, Profile
-  BR-02   Transactions
-  BR-03   Categories, Transactions
-  BR-04   Wallets, Transactions
-  BR-05   Budgets, Notifications
-  BR-06   Dashboard
-  BR-07   Statistics
-  BR-08   Budgets, Notifications
-  BR-09   Profile
-
-## 9. Ghi chú
-
-BRD này mô tả phạm vi hiện tại của MoneyMate, không phải roadmap. Nếu bổ
-sung tính năng mới, cần tạo yêu cầu riêng và ghi trạng thái "Chưa triển
-khai" cho đến khi có trong ứng dụng.
+Trong các bước tiếp theo, những yêu cầu này sẽ được phân rã thành các yêu cầu chức năng chi tiết trong tài liệu Functional Requirements Document (FRD).
